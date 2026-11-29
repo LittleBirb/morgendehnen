@@ -1,13 +1,13 @@
 {
-  "updated": "2026-11-28T14:26:59.814Z",
+  "updated": "2026-11-29T13:41:57.598Z",
   "channels": {
     "news": [
       {
-        "title": "Spezial: Mutter, Mitwisserin, Mörderin: Frauen im Nationalsozialismus",
+        "title": "Kommt die extreme Rechte in Spanien an die Macht?",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/dfe71428-3b7b-4abc-b83d-607296756759/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=dfe71428-3b7b-4abc-b83d-607296756759&awSourceEpisodeId=156fc082-c75c-47e2-97b9-048f83f6ce5d&feed=Xtqjn37O",
-        "duration": 1705,
-        "published": "2026-11-28T11:00:00.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/56899033-2392-433b-b06b-9468199861a3/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=56899033-2392-433b-b06b-9468199861a3&feed=Xtqjn37O",
+        "duration": 803,
+        "published": "2026-11-29T05:00:00.000Z"
       },
       {
         "title": "Anschlag auf Synagoge geplant / Warum viele Kitas schließen müssen / Skisaison beginnt",
@@ -19,11 +19,11 @@
     ],
     "meditation": [
       {
-        "title": "Meditation for Focus and Non-Judgment",
+        "title": "Third Eye Meditation",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20182939-meditation-for-focus-and-non-judgment.mp3",
-        "duration": 577,
-        "published": "2026-11-28T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20182944-third-eye-meditation.mp3",
+        "duration": 566,
+        "published": "2026-11-29T10:00:00.000Z"
       }
     ],
     "welt": [
@@ -35,11 +35,11 @@
         "published": "2026-11-27T14:00:13.000Z"
       },
       {
-        "title": "Moth StorySLAM 25th Anniversary Highlights: The Moth Radio Hour",
+        "title": "Home for the Holidays: The Moth Podcast",
         "show": "The Moth",
-        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208742/8208742_2026-04-13-031942.192.mp3?rssID=6066",
-        "duration": 3015,
-        "published": "2026-11-10T08:50:00.000Z",
+        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208732/8208732_2026-04-13-031432.192.mp3?rssID=6066",
+        "duration": 876,
+        "published": "2026-11-06T08:25:00.000Z",
         "skipShort": true
       }
     ],
