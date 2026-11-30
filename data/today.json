@@ -1,45 +1,45 @@
 {
-  "updated": "2026-11-29T14:29:00.731Z",
+  "updated": "2026-11-30T16:01:31.419Z",
   "channels": {
     "news": [
       {
-        "title": "Kommt die extreme Rechte in Spanien an die Macht?",
+        "title": "Die SPD spricht wieder von Klassenkampf",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/56899033-2392-433b-b06b-9468199861a3/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=56899033-2392-433b-b06b-9468199861a3&feed=Xtqjn37O",
-        "duration": 803,
-        "published": "2026-11-29T05:00:00.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/dda0b343-e5e0-4a53-9c00-f241b62d1ecd/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=dda0b343-e5e0-4a53-9c00-f241b62d1ecd&feed=Xtqjn37O",
+        "duration": 701,
+        "published": "2026-11-30T04:55:00.000Z"
       },
       {
-        "title": "Anschlag auf Synagoge geplant / Warum viele Kitas schließen müssen / Skisaison beginnt",
+        "title": "Razzia gegen Dresdener Dynamo-Ultras / Warum Landwirte Lichterfahrten machen / High-Protein Boom",
         "show": "15 Minuten",
-        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/11/27/0476e0c2-8ffb-442a-8178-b183a81b0355/0476e0c2-8ffb-442a-8178-b183a81b0355_MP3-128.mp3",
-        "duration": 886,
-        "published": "2026-11-27T04:55:49.000Z"
+        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/11/30/5de87f27-14c0-40a8-91f4-0a1e57751648/5de87f27-14c0-40a8-91f4-0a1e57751648_MP3-128.mp3",
+        "duration": 916,
+        "published": "2026-11-30T05:00:36.000Z"
       }
     ],
     "meditation": [
       {
-        "title": "Third Eye Meditation",
+        "title": "Meditation for Managing Anxiety",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20182944-third-eye-meditation.mp3",
-        "duration": 566,
-        "published": "2026-11-29T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20182903-meditation-for-managing-anxiety.mp3",
+        "duration": 509,
+        "published": "2026-11-30T10:00:00.000Z"
       }
     ],
     "welt": [
       {
-        "title": "Klimaschutz - Überfordert er unsere Wirtschaft ?",
+        "title": "Hobbies - Brauch ich mal ein sinnloses?",
         "show": "Quarks Daily",
-        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/25/99b69c4b-5c85-4200-b9e9-16c3961ea557/99b69c4b-5c85-4200-b9e9-16c3961ea557_MP3-128.mp3",
-        "duration": 1639,
-        "published": "2026-11-27T14:00:13.000Z"
+        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/27/ea7a6d55-d414-496a-9d4a-566e96b1af2f/ea7a6d55-d414-496a-9d4a-566e96b1af2f_MP3-128.mp3",
+        "duration": 1243,
+        "published": "2026-11-30T14:00:59.000Z"
       },
       {
-        "title": "Home for the Holidays: The Moth Podcast",
+        "title": "On The Job: The Moth Radio Hour",
         "show": "The Moth",
-        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208732/8208732_2026-04-13-031432.192.mp3?rssID=6066",
-        "duration": 876,
-        "published": "2026-11-06T08:25:00.000Z",
+        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8898047/8898047_2026-10-28-200147.192.mp3?rssID=6066",
+        "duration": 3007,
+        "published": "2026-11-03T08:24:00.000Z",
         "skipShort": true
       }
     ],
