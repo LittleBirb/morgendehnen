@@ -1,38 +1,38 @@
 {
-  "updated": "2026-11-30T17:19:22.752Z",
+  "updated": "2026-12-01T23:00:10.066Z",
   "channels": {
     "news": [
       {
-        "title": "Spanien rückt nach rechts: Was bedeutet das für Europa? (Update)",
+        "title": "Wird Ulrich Siegmund als Ministerpräsident doch noch verhindert? (Update)",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/b81f75d2-7c10-4213-b164-238cf3d6d031/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=b81f75d2-7c10-4213-b164-238cf3d6d031&feed=Xtqjn37O",
-        "duration": 479,
-        "published": "2026-11-30T16:12:06.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/5781a561-4b90-418d-9f23-1f7d46de9218/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=5781a561-4b90-418d-9f23-1f7d46de9218&feed=Xtqjn37O",
+        "duration": 658,
+        "published": "2026-12-01T15:55:00.000Z"
       },
       {
-        "title": "Razzia gegen Dresdener Dynamo-Ultras / Warum Landwirte Lichterfahrten machen / High-Protein Boom",
+        "title": "Update zum Großalarm in Trier / Neues Altersvorsorgedepot / Lockangebote der Reisebranche",
         "show": "15 Minuten",
-        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/11/30/5de87f27-14c0-40a8-91f4-0a1e57751648/5de87f27-14c0-40a8-91f4-0a1e57751648_MP3-128.mp3",
-        "duration": 916,
-        "published": "2026-11-30T05:00:36.000Z"
+        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/01/459d2730-5253-4275-8e77-79ca499871aa/459d2730-5253-4275-8e77-79ca499871aa_MP3-128.mp3",
+        "duration": 923,
+        "published": "2026-12-01T05:00:58.000Z"
       }
     ],
     "meditation": [
       {
-        "title": "Meditation for Managing Anxiety",
+        "title": "Box Breathing Meditation",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20182903-meditation-for-managing-anxiety.mp3",
-        "duration": 509,
-        "published": "2026-11-30T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20203216-box-breathing-meditation.mp3",
+        "duration": 774,
+        "published": "2026-12-01T10:00:00.000Z"
       }
     ],
     "welt": [
       {
-        "title": "Hobbies - Brauch ich mal ein sinnloses?",
+        "title": "Slow Jogging - Lächerlich oder wertvoll für uns?",
         "show": "Quarks Daily",
-        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/11/27/ea7a6d55-d414-496a-9d4a-566e96b1af2f/ea7a6d55-d414-496a-9d4a-566e96b1af2f_MP3-128.mp3",
-        "duration": 1243,
-        "published": "2026-11-30T14:00:59.000Z"
+        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/01/b1d64078-edfd-47bf-9092-40fef61adeac/b1d64078-edfd-47bf-9092-40fef61adeac_MP3-128.mp3",
+        "duration": 1520,
+        "published": "2026-12-01T14:00:03.000Z"
       },
       {
         "title": "On The Job: The Moth Radio Hour",
