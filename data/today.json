@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T23:00:10.066Z",
+  "updated": "2026-12-02T00:11:48.463Z",
   "channels": {
     "news": [
       {
@@ -35,11 +35,11 @@
         "published": "2026-12-01T14:00:03.000Z"
       },
       {
-        "title": "On The Job: The Moth Radio Hour",
+        "title": "That's A Funny Story: The Moth Podcast",
         "show": "The Moth",
-        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8898047/8898047_2026-10-28-200147.192.mp3?rssID=6066",
-        "duration": 3007,
-        "published": "2026-11-03T08:24:00.000Z",
+        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208751/8208751_2026-04-13-032651.192.mp3?rssID=6066",
+        "duration": 1923,
+        "published": "2026-10-30T07:25:00.000Z",
         "skipShort": true
       }
     ],
