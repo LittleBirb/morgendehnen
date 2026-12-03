@@ -1,45 +1,45 @@
 {
-  "updated": "2026-12-02T00:11:48.463Z",
+  "updated": "2026-12-03T04:11:31.325Z",
   "channels": {
     "news": [
       {
-        "title": "Wird Ulrich Siegmund als Ministerpräsident doch noch verhindert? (Update)",
+        "title": "Jetzt kommt der Spritpreisdeckel: Wird Tanken trotzdem teurer? (Update)",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/5781a561-4b90-418d-9f23-1f7d46de9218/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=5781a561-4b90-418d-9f23-1f7d46de9218&feed=Xtqjn37O",
-        "duration": 658,
-        "published": "2026-12-01T15:55:00.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/47bdefe0-5080-478b-b353-6014c9db0380/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=47bdefe0-5080-478b-b353-6014c9db0380&feed=Xtqjn37O",
+        "duration": 652,
+        "published": "2026-12-02T16:02:19.000Z"
       },
       {
-        "title": "Update zum Großalarm in Trier / Neues Altersvorsorgedepot / Lockangebote der Reisebranche",
+        "title": "Kommt ein Böllerverbot? / Ford stoppt deutsche Autoproduktion / Obdachloser löst Spendenwelle aus",
         "show": "15 Minuten",
-        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/01/459d2730-5253-4275-8e77-79ca499871aa/459d2730-5253-4275-8e77-79ca499871aa_MP3-128.mp3",
-        "duration": 923,
-        "published": "2026-12-01T05:00:58.000Z"
+        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/02/2f7592b9-f3b4-4dbd-ab03-11e04c9b5276/2f7592b9-f3b4-4dbd-ab03-11e04c9b5276_MP3-128.mp3",
+        "duration": 895,
+        "published": "2026-12-02T05:00:32.000Z"
       }
     ],
     "meditation": [
       {
-        "title": "Box Breathing Meditation",
+        "title": "Mindfulness for Navigating Challenges",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20203216-box-breathing-meditation.mp3",
-        "duration": 774,
-        "published": "2026-12-01T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20203226-mindfulness-for-navigating-challenges.mp3",
+        "duration": 533,
+        "published": "2026-12-02T10:00:00.000Z"
       }
     ],
     "welt": [
       {
-        "title": "Slow Jogging - Lächerlich oder wertvoll für uns?",
+        "title": "Erektionsprobleme - Und jetzt?",
         "show": "Quarks Daily",
-        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/01/b1d64078-edfd-47bf-9092-40fef61adeac/b1d64078-edfd-47bf-9092-40fef61adeac_MP3-128.mp3",
-        "duration": 1520,
-        "published": "2026-12-01T14:00:03.000Z"
+        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/01/868d7778-31e6-4649-a838-451d477c7467/868d7778-31e6-4649-a838-451d477c7467_MP3-128.mp3",
+        "duration": 1464,
+        "published": "2026-12-02T14:00:26.000Z"
       },
       {
-        "title": "That's A Funny Story: The Moth Podcast",
+        "title": "Wisdom of the Ages: The Moth Radio Hour",
         "show": "The Moth",
-        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208751/8208751_2026-04-13-032651.192.mp3?rssID=6066",
-        "duration": 1923,
-        "published": "2026-10-30T07:25:00.000Z",
+        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208731/8208731_2026-04-13-031331.192.mp3?rssID=6066",
+        "duration": 3010,
+        "published": "2026-12-01T08:25:00.000Z",
         "skipShort": true
       }
     ],
