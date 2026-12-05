@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-04T06:16:09.179Z",
+  "updated": "2026-12-05T13:39:25.867Z",
   "channels": {
     "news": [
       {
-        "title": "Parteitag: Die Grünen auf Selbstfindungsmission",
+        "title": "Warum wir den Boomern dankbar sein sollten (Spezial live vom Frohen Festival)",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/8ed5c32b-542b-4658-aae2-cff3a84048a8/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=8ed5c32b-542b-4658-aae2-cff3a84048a8&feed=Xtqjn37O",
-        "duration": 786,
-        "published": "2026-12-04T05:00:00.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/7dbf8a0c-e3ed-4877-b3fc-0fbd2759ee72/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=7dbf8a0c-e3ed-4877-b3fc-0fbd2759ee72&feed=Xtqjn37O",
+        "duration": 2304,
+        "published": "2026-12-05T10:55:00.000Z"
       },
       {
         "title": "Kritik an IGel-Leistungen beim Arzt / LKA gegen Cybergrooming / Comeback für „Wetten, dass..?“",
@@ -19,20 +19,20 @@
     ],
     "meditation": [
       {
-        "title": "Compassion Meditation",
+        "title": "Mindfulness Meditation",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20216671-compassion-meditation.mp3",
-        "duration": 529,
-        "published": "2026-12-03T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20226993-mindfulness-meditation.mp3",
+        "duration": 595,
+        "published": "2026-12-05T10:00:00.000Z"
       }
     ],
     "welt": [
       {
-        "title": "Weihnachten - Dieses Jahr mal ohne Stress!",
+        "title": "Gewalt durch Polizei - Gibt es mehr Eskalation als früher?",
         "show": "Quarks Daily",
-        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/03/38557c33-9d6b-4b0d-9ab2-bd046732b800/38557c33-9d6b-4b0d-9ab2-bd046732b800_MP3-128.mp3",
-        "duration": 1563,
-        "published": "2026-12-03T14:00:14.000Z"
+        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/04/c2ae0cf7-2fc4-41ae-a263-64822998432b/c2ae0cf7-2fc4-41ae-a263-64822998432b_MP3-128.mp3",
+        "duration": 1989,
+        "published": "2026-12-04T14:00:52.000Z"
       },
       {
         "title": "Right Place, Right Time: The Moth Podcast",
