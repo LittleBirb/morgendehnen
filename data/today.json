@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-05T14:38:25.222Z",
+  "updated": "2026-12-06T13:52:03.087Z",
   "channels": {
     "news": [
       {
-        "title": "Warum wir den Boomern dankbar sein sollten (Spezial live vom Frohen Festival)",
+        "title": "Hochkultur mit Wasserschaden",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/7dbf8a0c-e3ed-4877-b3fc-0fbd2759ee72/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=7dbf8a0c-e3ed-4877-b3fc-0fbd2759ee72&feed=Xtqjn37O",
-        "duration": 2304,
-        "published": "2026-12-05T10:55:00.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/4759aa07-57fd-4b24-8a63-3b466fc625d7/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=4759aa07-57fd-4b24-8a63-3b466fc625d7&feed=Xtqjn37O",
+        "duration": 814,
+        "published": "2026-12-06T04:55:00.000Z"
       },
       {
         "title": "Kritik an IGel-Leistungen beim Arzt / LKA gegen Cybergrooming / Comeback für „Wetten, dass..?“",
@@ -19,11 +19,11 @@
     ],
     "meditation": [
       {
-        "title": "Mindfulness Meditation",
+        "title": "Guided Body Scan",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20226993-mindfulness-meditation.mp3",
-        "duration": 595,
-        "published": "2026-12-05T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20227001-guided-body-scan.mp3",
+        "duration": 572,
+        "published": "2026-12-06T10:00:00.000Z"
       }
     ],
     "welt": [
@@ -35,11 +35,11 @@
         "published": "2026-12-04T14:00:52.000Z"
       },
       {
-        "title": "Right Place, Right Time: The Moth Podcast",
+        "title": "Bold Moves: Stories of stepping up, taking charge, and taking chances: The Moth Radio Hour",
         "show": "The Moth",
-        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208737/8208737_2026-04-13-031737.192.mp3?rssID=6066",
-        "duration": 977,
-        "published": "2026-11-27T08:50:00.000Z",
+        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208738/8208738_2026-04-13-031838.192.mp3?rssID=6066",
+        "duration": 3058,
+        "published": "2026-11-24T08:50:00.000Z",
         "skipShort": true
       }
     ],
