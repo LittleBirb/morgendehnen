@@ -1,45 +1,45 @@
 {
-  "updated": "2026-12-06T14:38:01.386Z",
+  "updated": "2026-12-07T16:02:09.072Z",
   "channels": {
     "news": [
       {
-        "title": "Hochkultur mit Wasserschaden",
+        "title": "Können die Grünen die politische Mitte für sich gewinnen?",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/4759aa07-57fd-4b24-8a63-3b466fc625d7/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=4759aa07-57fd-4b24-8a63-3b466fc625d7&feed=Xtqjn37O",
-        "duration": 814,
-        "published": "2026-12-06T04:55:00.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/1d240037-2e01-49e3-8db9-498bab81c54f/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=1d240037-2e01-49e3-8db9-498bab81c54f&feed=Xtqjn37O",
+        "duration": 787,
+        "published": "2026-12-07T04:55:00.000Z"
       },
       {
-        "title": "Kritik an IGel-Leistungen beim Arzt / LKA gegen Cybergrooming / Comeback für „Wetten, dass..?“",
+        "title": "Mercedes will Werke erhalten / Bahntickets einfacher buchen / Weihnachtsmärkte kosten Eintritt",
         "show": "15 Minuten",
-        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/04/d61dc8ea-1084-4654-8961-6301ad55d494/d61dc8ea-1084-4654-8961-6301ad55d494_MP3-128.mp3",
-        "duration": 909,
-        "published": "2026-12-04T05:00:04.000Z"
+        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/07/8a7162c1-dd99-45cd-ae22-04bf7fdacd37/8a7162c1-dd99-45cd-ae22-04bf7fdacd37_MP3-128.mp3",
+        "duration": 914,
+        "published": "2026-12-07T05:00:07.000Z"
       }
     ],
     "meditation": [
       {
-        "title": "Guided Body Scan",
+        "title": "Guided Meditation for Connection & Gratitude",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20227001-guided-body-scan.mp3",
-        "duration": 572,
-        "published": "2026-12-06T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20227003-guided-meditation-for-connection-gratitude.mp3",
+        "duration": 588,
+        "published": "2026-12-07T10:00:00.000Z"
       }
     ],
     "welt": [
       {
-        "title": "Gewalt durch Polizei - Gibt es mehr Eskalation als früher?",
+        "title": "Immer freundlich, immer da - Verändert KI unsere Kommunikation?",
         "show": "Quarks Daily",
-        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/04/c2ae0cf7-2fc4-41ae-a263-64822998432b/c2ae0cf7-2fc4-41ae-a263-64822998432b_MP3-128.mp3",
-        "duration": 1989,
-        "published": "2026-12-04T14:00:52.000Z"
+        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/07/50526db5-3f9f-4a3a-ab3e-ec434e10a03f/50526db5-3f9f-4a3a-ab3e-ec434e10a03f_MP3-128.mp3",
+        "duration": 1122,
+        "published": "2026-12-07T14:00:04.000Z"
       },
       {
-        "title": "Bold Moves: Stories of stepping up, taking charge, and taking chances: The Moth Radio Hour",
+        "title": "Togetherness: The Moth Podcast",
         "show": "The Moth",
-        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208738/8208738_2026-04-13-031838.192.mp3?rssID=6066",
-        "duration": 3058,
-        "published": "2026-11-24T08:50:00.000Z",
+        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208736/8208736_2026-04-13-031636.192.mp3?rssID=6066",
+        "duration": 1004,
+        "published": "2026-11-20T08:50:00.000Z",
         "skipShort": true
       }
     ],
