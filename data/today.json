@@ -1,45 +1,45 @@
 {
-  "updated": "2026-12-08T17:01:44.112Z",
+  "updated": "2026-12-09T18:18:25.653Z",
   "channels": {
     "news": [
       {
-        "title": "Ein Feueralarm, zwei Anläufe, viele Ordnungsrufe: Die Wahl des ersten AfD-Ministerpräsidenten (Update)",
+        "title": "Wenn die AfD den Verfassungsschutz kontrolliert (Update)",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/47a5d202-9d3d-4990-a5bf-b469bf10d379/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=47a5d202-9d3d-4990-a5bf-b469bf10d379&feed=Xtqjn37O",
-        "duration": 599,
-        "published": "2026-12-08T16:03:54.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/b724a1cf-ab8b-4aef-92af-221dc3e98c5f/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=b724a1cf-ab8b-4aef-92af-221dc3e98c5f&feed=Xtqjn37O",
+        "duration": 690,
+        "published": "2026-12-09T16:23:38.000Z"
       },
       {
-        "title": "Ministerpräsidentenwahl in Sachsen-Anhalt / Warten auf Termin beim Facharzt / Frauen im Handwerk",
+        "title": "AfD-Kandidat Siegmund ist Ministerpräsident / Persönliche KI-Agenten / Teure Weihnachtsbäume",
         "show": "15 Minuten",
-        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/08/acc7be22-3548-4cef-a487-91c4b0726a5d/acc7be22-3548-4cef-a487-91c4b0726a5d_MP3-128.mp3",
-        "duration": 901,
-        "published": "2026-12-08T05:00:17.000Z"
+        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/09/4e4d7b0d-ac82-48f3-b7ff-8a87d50c4f1e/4e4d7b0d-ac82-48f3-b7ff-8a87d50c4f1e_MP3-128.mp3",
+        "duration": 916,
+        "published": "2026-12-09T04:54:28.000Z"
       }
     ],
     "meditation": [
       {
-        "title": "15 Things Meditation",
+        "title": "5-5 Balance Breathing Meditation",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20236569-15-things-meditation.mp3",
-        "duration": 633,
-        "published": "2026-12-08T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20244924-5-5-balance-breathing-meditation.mp3",
+        "duration": 614,
+        "published": "2026-12-09T10:00:00.000Z"
       }
     ],
     "welt": [
       {
-        "title": "Husten und Schniefen - Wann sind wir ansteckend?",
+        "title": "HPV-Impfung - Wie viel bringt die mir jetzt noch?",
         "show": "Quarks Daily",
-        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/07/8af46b4a-9289-4211-8a5f-e8c94d41be0c/8af46b4a-9289-4211-8a5f-e8c94d41be0c_MP3-128.mp3",
-        "duration": 1349,
-        "published": "2026-12-08T14:00:22.000Z"
+        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/09/5cff397e-35d6-4fdb-8709-f35583272d44/5cff397e-35d6-4fdb-8709-f35583272d44_MP3-128.mp3",
+        "duration": 1454,
+        "published": "2026-12-09T14:00:30.000Z"
       },
       {
-        "title": "Togetherness: The Moth Podcast",
+        "title": "The Vietnam War: The Moth Radio Hour",
         "show": "The Moth",
-        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208736/8208736_2026-04-13-031636.192.mp3?rssID=6066",
-        "duration": 1004,
-        "published": "2026-11-20T08:50:00.000Z",
+        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208740/8208740_2026-04-13-031940.192.mp3?rssID=6066",
+        "duration": 3054,
+        "published": "2026-11-17T08:50:00.000Z",
         "skipShort": true
       }
     ],
