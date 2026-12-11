@@ -1,38 +1,38 @@
 {
-  "updated": "2026-12-10T21:13:28.152Z",
+  "updated": "2026-12-11T21:17:24.866Z",
   "channels": {
     "news": [
       {
-        "title": "Die Frau gegen Blau will die SPD führen – kann das gelingen? (Update)",
+        "title": "Israel nach Netanjahu: Was hat Eisenkot vor? (Update)",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/4623c760-c4e3-4187-ac21-8b59726ee213/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=4623c760-c4e3-4187-ac21-8b59726ee213&feed=Xtqjn37O",
-        "duration": 622,
-        "published": "2026-12-10T16:04:31.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/db6b69b9-0f31-493b-ab18-2e581f3ed494/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=db6b69b9-0f31-493b-ab18-2e581f3ed494&feed=Xtqjn37O",
+        "duration": 658,
+        "published": "2026-12-11T15:55:00.000Z"
       },
       {
-        "title": "Widerspruchsregelung bei der Organspende / Rückkehr nach Syrien? / Eure Weihnachtsbäume",
+        "title": "Was sich bei der Pflege ändert / Digitale Spende in der Kirche / Neue klimabeständige Apfelsorten",
         "show": "15 Minuten",
-        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/10/04e87072-112c-45c4-b731-aaa9669e545c/04e87072-112c-45c4-b731-aaa9669e545c_MP3-128.mp3",
-        "duration": 901,
-        "published": "2026-12-10T05:00:23.000Z"
+        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/11/e74ef864-09f7-45ff-b0e9-5402a4ff53d1/e74ef864-09f7-45ff-b0e9-5402a4ff53d1_MP3-128.mp3",
+        "duration": 903,
+        "published": "2026-12-11T04:55:16.000Z"
       }
     ],
     "meditation": [
       {
-        "title": "Progressive Muscle Relaxation",
+        "title": "Breathwork & Mindfulness for Presence",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20248899-progressive-muscle-relaxation.mp3",
-        "duration": 629,
-        "published": "2026-12-10T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20254959-breathwork-mindfulness-for-presence.mp3",
+        "duration": 570,
+        "published": "2026-12-11T10:00:00.000Z"
       }
     ],
     "welt": [
       {
-        "title": "Weihnachten - Warum setzen wir Eltern uns so unter Druck?",
+        "title": "Koks, Keta, MDMA, Speed - Geht das ohne großes Risiko?",
         "show": "Quarks Daily",
-        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/09/2ffe8bcf-e93b-449e-864c-4026e21c8698/2ffe8bcf-e93b-449e-864c-4026e21c8698_MP3-128.mp3",
-        "duration": 1302,
-        "published": "2026-12-10T14:00:18.000Z"
+        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/09/d91055d8-c8d9-44e7-a714-0c0c17b50ea1/d91055d8-c8d9-44e7-a714-0c0c17b50ea1_MP3-128.mp3",
+        "duration": 2007,
+        "published": "2026-12-11T14:00:31.000Z"
       },
       {
         "title": "Powering Through It: The Moth Podcast",
