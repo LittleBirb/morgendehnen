@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-11T22:17:22.618Z",
+  "updated": "2026-12-12T19:59:32.737Z",
   "channels": {
     "news": [
       {
-        "title": "Israel nach Netanjahu: Was hat Eisenkot vor? (Update)",
+        "title": "Warum die Pflegereform die Probleme nur aufschiebt",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/db6b69b9-0f31-493b-ab18-2e581f3ed494/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=db6b69b9-0f31-493b-ab18-2e581f3ed494&feed=Xtqjn37O",
-        "duration": 658,
-        "published": "2026-12-11T15:55:00.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/7b44c117-da4c-4699-8d6b-11124b8eb245/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=7b44c117-da4c-4699-8d6b-11124b8eb245&feed=Xtqjn37O",
+        "duration": 797,
+        "published": "2026-12-12T05:10:00.000Z"
       },
       {
         "title": "Was sich bei der Pflege ändert / Digitale Spende in der Kirche / Neue klimabeständige Apfelsorten",
@@ -19,11 +19,11 @@
     ],
     "meditation": [
       {
-        "title": "Breathwork & Mindfulness for Presence",
+        "title": "Mindfulness Meditation",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20254959-breathwork-mindfulness-for-presence.mp3",
-        "duration": 570,
-        "published": "2026-12-11T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20259931-mindfulness-meditation.mp3",
+        "duration": 520,
+        "published": "2026-12-12T10:00:00.000Z"
       }
     ],
     "welt": [
@@ -35,11 +35,11 @@
         "published": "2026-12-11T14:00:31.000Z"
       },
       {
-        "title": "Powering Through It: The Moth Podcast",
+        "title": "Moth StorySLAM 25th Anniversary Highlights: The Moth Radio Hour",
         "show": "The Moth",
-        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208735/8208735_2026-04-13-031535.192.mp3?rssID=6066",
-        "duration": 829,
-        "published": "2026-11-13T08:50:00.000Z",
+        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208742/8208742_2026-04-13-031942.192.mp3?rssID=6066",
+        "duration": 3015,
+        "published": "2026-11-10T08:50:00.000Z",
         "skipShort": true
       }
     ],
