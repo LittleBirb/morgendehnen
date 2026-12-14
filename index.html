@@ -696,8 +696,12 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     u.onstart = function () { if (my === sayToken) duck(true); };
     u.onend = done;
     u.onerror = done;
-    if (pauseAudio) { podHeld = true; podPause(); setTimeout(done, 30000); }
-    speechSynthesis.speak(u);
+    // iOS verschluckt eine Ansage gern, wenn direkt nach cancel() gesprochen wird. Deshalb kurz warten,
+    // und läuft sie nicht an, wird Podcast/Radio nach 3 s trotzdem fortgesetzt.
+    var startTimer = setTimeout(done, 3000);
+    u.onstart = function () { clearTimeout(startTimer); if (my === sayToken) duck(true); };
+    if (pauseAudio) { podHeld = true; podPause(); setTimeout(done, Math.min(30000, 3000 + text.length * 90)); }
+    setTimeout(function () { if (my === sayToken && !finished) speechSynthesis.speak(u); }, 80);
   }
 
   /* ---------- Podcast / Radio ---------- */
@@ -793,34 +797,32 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   function gong() {
     if (!actx) return;
     if (actx.state !== "running") {
-      try { actx.resume().then(playGong).catch(function () {}); } catch (e) {}
+      try { actx.resume().then(function () { playGong(); }).catch(function () {}); } catch (e) {}
       return;
     }
     playGong();
   }
-  var gongShape = null;
-  function gongCurve() {
-    if (!gongShape) {
-      gongShape = new Float32Array(2048);
-      for (var i = 0; i < 2048; i++) { var x = i * 2 / 2047 - 1; gongShape[i] = Math.tanh(2.5 * x) / Math.tanh(2.5); }
+  // Der Gong wird einmal als Klangdatei im Speicher berechnet (weiche Töne mit sanfter Sättigung) und dann abgespielt.
+  // Das ist auf dem iPhone robuster als eine Kette aus Oszillatoren, Filtern und WaveShaper.
+  var gongBuf = null, gongRate = 0;
+  function makeGongBuffer() {
+    var sr = actx.sampleRate, len = Math.floor(sr * 3.8), buf = actx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+    var partials = [[196, 1], [294.5, 0.45], [393, 0.3], [590, 0.12]], norm = Math.tanh(2.5);
+    for (var i = 0; i < len; i++) {
+      var t = i / sr;
+      var env = t < 0.06 ? 0.62 * t / 0.06 : 0.62 * Math.pow(0.0001 / 0.62, (t - 0.06) / 3.54);
+      var s = 0;
+      for (var k = 0; k < partials.length; k++) s += partials[k][1] * Math.sin(2 * Math.PI * partials[k][0] * (1 + k * 0.0017) * t);
+      var x = Math.max(-1, Math.min(1, s * env));
+      d[i] = 0.95 * Math.tanh(2.5 * x) / norm;
     }
-    return gongShape;
+    return buf;
   }
   function playGong() {
-    var t = actx.currentTime, g = actx.createGain();
-    var lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1100; lp.Q.value = 0.5;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.62, t + 0.06); // Eingangspegel für die weiche Sättigung unten
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 3.6);
-    // Weiche Sättigung statt hartem Übersteuern: ca. 25–30 % lauter als vorher, ohne Knacken
-    var shaper = actx.createWaveShaper(); shaper.curve = gongCurve(); shaper.oversample = "4x";
-    var post = actx.createGain(); post.gain.value = 0.95;
-    g.connect(lp); lp.connect(shaper); shaper.connect(post); post.connect(actx.destination);
-    [[196, 1], [294.5, 0.45], [393, 0.3], [590, 0.12]].forEach(function (p, i) {
-      var o = actx.createOscillator(); o.type = "sine"; o.frequency.value = p[0]; o.detune.value = i ? i * 3 : 0;
-      var og = actx.createGain(); og.gain.value = p[1];
-      o.connect(og); og.connect(g); o.start(t); o.stop(t + 3.7);
-    });
+    try {
+      if (!gongBuf || gongRate !== actx.sampleRate) { gongBuf = makeGongBuffer(); gongRate = actx.sampleRate; }
+      var src = actx.createBufferSource(); src.buffer = gongBuf; src.connect(actx.destination); src.start();
+    } catch (e) {}
   }
 
   /* ---------- Lo-Fi-Musik (Web Audio) ---------- */
@@ -979,6 +981,16 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible" && running && !pausedAt) lockScreen();
   });
+
+  // Ton am Leben halten: Nach Unterbrechungen (Anruf, App-Wechsel, Sperrbildschirm) meldet iOS den Audio-Kontext
+  // als „suspended“/„interrupted“, und Podcast/Radio können stehen bleiben.
+  function keepAlive() {
+    if (!running || pausedAt !== null) return;
+    if (actx && actx.state !== "running") { try { actx.resume(); } catch (e) {} }
+    if (podActive && !podHeld && podEl.paused && !podEl.ended) podPlay();
+  }
+  setInterval(keepAlive, 2000);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") keepAlive(); });
 
   /* ---------- Ablauf ---------- */
   var home = document.getElementById("home"), session = document.getElementById("session"), done = document.getElementById("done");

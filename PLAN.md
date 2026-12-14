@@ -150,3 +150,10 @@ Sprechtempo 0,9 statt 0,95. Die Standardstimme wird nach Qualität gewählt (Pre
 
 ### Verworfen: eigene Sprachaufnahmen
 Versuch (10.–12.11.): 100 Sätze mit Piper und der Stimme Kerstin aufgenommen und in `schmieren-dehn/voice/` abgespielt. Auf dem iPhone sprach trotzdem weiter die Handy-Stimme „Anna“, der Spruch am Ende und der Gong fehlten; die Ursache blieb ungeklärt. Entscheidung der Nutzerin: keine Aufnahmen, es bleibt bei der Handy-Stimme. Code und Dateien wurden entfernt (Stand vorher: Commit 6959853 mit Stimmenauswahl). Die Heruntergeladenen Werkzeuge lagen nur im Arbeitsordner der Sitzung.
+
+### Ton-Aussetzer (Dezember): Gegenmaßnahmen in beiden Versionen
+Symptom: „der Ton geht nicht immer“ (genauer nicht bekannt). Mögliche Ursachen und Maßnahmen, auf dem iPhone nicht getestet:
+- **Handy-Ansage verschluckt:** iOS ignoriert manchmal `speak()` direkt nach `cancel()`; dann blieb Podcast/Radio bis zu 30 s pausiert. Jetzt: 80 ms Wartezeit vor `speak()`; läuft die Ansage nicht binnen 3 s an, wird Podcast/Radio fortgesetzt (die 30-s-Sicherung ist an die Textlänge gekoppelt).
+- **Audio-Kontext hängt nach Unterbrechung:** `keepAlive()` prüft alle 2 s (und beim Zurückkehren in die App), ob der Kontext `running` ist, setzt ihn sonst fort und startet pausierten Podcast/Radio wieder. Im Browser getestet: von außen angehaltener Kontext läuft nach <= 3 s wieder.
+- **Gong:** wie schon in Schmieren-Dehn jetzt auch in Morgendehnen als einmal berechnete Klangdatei statt Oszillator-/Filter-/WaveShaper-Kette (Spitze 0,95).
+- Hinweis: Die GitHub-Action für die Podcast-Daten läuft laut Verlauf nicht um 04:30/05:30 UTC, sondern oft erst am Abend (ca. 20–22 UTC); morgens liegen also meist die Daten vom Vorabend vor.
