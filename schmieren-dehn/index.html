@@ -919,7 +919,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     var my = sayToken, finished = false;
     function done() {
       if (finished || my !== sayToken) return;
-      finished = true; duck(false); rearmIOSAudio();
+      finished = true; duck(false); rearmIOSAudio(); kickMusic();
       if (podHeld) { podHeld = false; podResume(); }
     }
     var u = new SpeechSynthesisUtterance(text);
@@ -1093,6 +1093,19 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   function releaseIOSAudio() { try { if (silentEl) silentEl.pause(); } catch (e) {} }
   // iOS pausiert das stille Hintergrund-Audio, sobald die Sprachausgabe startet. Ohne es schaltet der Stummschalter
   // die Web-Audio-Musik stumm (Lo-Fi/Wellness verschwindet nach der ersten Ansage). Deshalb sofort wieder starten.
+  // iOS kann die Web-Audio-Musik waehrend der Sprachausgabe lautlos kappen, obwohl der Kontext "running" meldet.
+  // Nach jeder Ansage: kurz anhalten und neu starten, bei Bedarf wiederholen.
+  function kickMusic() {
+    if (!(isSynth())) return;
+    setTimeout(function () {
+      try {
+        if (!running || !actx || pausedAt !== null) return;
+        actx.suspend().then(function () { return actx.resume(); }).catch(function () { try { actx.resume(); } catch (e) {} });
+        setTimeout(function () { if (running && actx && pausedAt === null && actx.state !== "running") actx.resume(); }, 1200);
+        setTimeout(function () { if (running && actx && pausedAt === null && actx.state !== "running") actx.resume(); }, 2600);
+      } catch (e) {}
+    }, 300);
+  }
   function rearmIOSAudio() {
     try {
       if (!running) return;
