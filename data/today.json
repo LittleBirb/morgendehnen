@@ -1,29 +1,29 @@
 {
-  "updated": "2026-12-13T20:14:24.587Z",
+  "updated": "2026-12-14T21:27:33.912Z",
   "channels": {
     "news": [
       {
-        "title": "Warum eine Journalistin Regierungssprecherin der AfD wird",
+        "title": "Zu teuer vermietet – und trotzdem keine Strafe? (Update)",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/3bfc793e-d9f3-4058-9bb5-f34e0f3b1f79/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=3bfc793e-d9f3-4058-9bb5-f34e0f3b1f79&feed=Xtqjn37O",
-        "duration": 774,
-        "published": "2026-12-13T05:00:00.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/c9fabbb7-076a-44d1-b4e2-1fcc1a0efb22/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=c9fabbb7-076a-44d1-b4e2-1fcc1a0efb22&feed=Xtqjn37O",
+        "duration": 517,
+        "published": "2026-12-14T15:57:51.000Z"
       },
       {
-        "title": "Was sich bei der Pflege ändert / Digitale Spende in der Kirche / Neue klimabeständige Apfelsorten",
+        "title": "Viel Hilfe nach Explosionen in Serbien / Neues Musterungszentrum / Kegelrobben im Livestream",
         "show": "15 Minuten",
-        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/11/e74ef864-09f7-45ff-b0e9-5402a4ff53d1/e74ef864-09f7-45ff-b0e9-5402a4ff53d1_MP3-128.mp3",
-        "duration": 903,
-        "published": "2026-12-11T04:55:16.000Z"
+        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/14/d645294f-a18b-4f33-be2c-5fb9e38942c6/d645294f-a18b-4f33-be2c-5fb9e38942c6_MP3-128.mp3",
+        "duration": 938,
+        "published": "2026-12-14T05:05:20.000Z"
       }
     ],
     "meditation": [
       {
-        "title": "Connection and Gratitude Meditation",
+        "title": "Guided Visualization for Calm & Relaxation",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20259934-connection-and-gratitude-meditation.mp3",
-        "duration": 482,
-        "published": "2026-12-13T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20259942-guided-visualization-for-calm-relaxation.mp3",
+        "duration": 570,
+        "published": "2026-12-14T10:00:00.000Z"
       }
     ],
     "welt": [
@@ -35,11 +35,11 @@
         "published": "2026-12-11T14:00:31.000Z"
       },
       {
-        "title": "Think Fast: The Moth Podcast",
+        "title": "Guiding Lights: The Moth Radio Hour",
         "show": "The Moth",
-        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208721/8208721_2026-04-13-030821.192.mp3?rssID=6066",
-        "duration": 903,
-        "published": "2026-12-11T08:25:00.000Z",
+        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208729/8208729_2026-04-13-031329.192.mp3?rssID=6066",
+        "duration": 2892,
+        "published": "2026-12-08T08:25:00.000Z",
         "skipShort": true
       }
     ],
