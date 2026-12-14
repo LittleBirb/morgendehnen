@@ -919,7 +919,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     var my = sayToken, finished = false;
     function done() {
       if (finished || my !== sayToken) return;
-      finished = true; duck(false);
+      finished = true; duck(false); rearmIOSAudio();
       if (podHeld) { podHeld = false; podResume(); }
     }
     var u = new SpeechSynthesisUtterance(text);
@@ -1085,11 +1085,21 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
         silentEl = new Audio("data:audio/wav;base64," + btoa(bin));
         silentEl.loop = true;
         silentEl.setAttribute("playsinline", "");
+        silentEl.addEventListener("pause", function () { setTimeout(rearmIOSAudio, 50); }); // iOS pausiert es, wenn die Sprachausgabe startet
       }
       var p = silentEl.play(); if (p && p.catch) p.catch(function () {});
     } catch (e) {}
   }
   function releaseIOSAudio() { try { if (silentEl) silentEl.pause(); } catch (e) {} }
+  // iOS pausiert das stille Hintergrund-Audio, sobald die Sprachausgabe startet. Ohne es schaltet der Stummschalter
+  // die Web-Audio-Musik stumm (Lo-Fi/Wellness verschwindet nach der ersten Ansage). Deshalb sofort wieder starten.
+  function rearmIOSAudio() {
+    try {
+      if (!running) return;
+      if (silentEl && silentEl.paused) { var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); }
+      if (actx && actx.state !== "running" && pausedAt === null) actx.resume();
+    } catch (e) {}
+  }
 
   function initAudio() {
     if (actx) return;
