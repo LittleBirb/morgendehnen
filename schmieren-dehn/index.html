@@ -1356,7 +1356,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
       var sides = ex.once ? [""] : SIDES;
       sides.forEach(function (side, si) {
         n++;
-        out.push({ type: "prep", dur: ei === 0 && si === 0 ? 10 : si === 0 ? 8 : 4, ex: ex, side: side, n: n, first: si === 0, isStart: ei === 0 && si === 0 });
+        out.push({ type: "prep", dur: ei === 0 && si === 0 ? (isSynth() ? 14 : 10) : si === 0 ? 8 : 4, ex: ex, side: side, n: n, first: si === 0, isStart: ei === 0 && si === 0 });
         out.push({ type: "hold", dur: hold, ex: ex, side: side, n: n, last: si === sides.length - 1 });
       });
     });
