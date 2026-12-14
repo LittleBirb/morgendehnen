@@ -151,14 +151,6 @@ Sprechtempo 0,9 statt 0,95. Die Standardstimme wird nach Qualität gewählt (Pre
 ### Verworfen: eigene Sprachaufnahmen
 Versuch (10.–12.11.): 100 Sätze mit Piper und der Stimme Kerstin aufgenommen und in `schmieren-dehn/voice/` abgespielt. Auf dem iPhone sprach trotzdem weiter die Handy-Stimme „Anna“, der Spruch am Ende und der Gong fehlten; die Ursache blieb ungeklärt. Entscheidung der Nutzerin: keine Aufnahmen, es bleibt bei der Handy-Stimme. Code und Dateien wurden entfernt (Stand vorher: Commit 6959853 mit Stimmenauswahl). Die Heruntergeladenen Werkzeuge lagen nur im Arbeitsordner der Sitzung.
 
-### Ton-Aussetzer (Dezember): Gegenmaßnahmen in beiden Versionen
-Symptom: „der Ton geht nicht immer“ (genauer nicht bekannt). Mögliche Ursachen und Maßnahmen, auf dem iPhone nicht getestet:
-- **Handy-Ansage verschluckt:** iOS ignoriert manchmal `speak()` direkt nach `cancel()`; dann blieb Podcast/Radio bis zu 30 s pausiert. Jetzt: 80 ms Wartezeit vor `speak()`; läuft die Ansage nicht binnen 3 s an, wird Podcast/Radio fortgesetzt (die 30-s-Sicherung ist an die Textlänge gekoppelt).
-- **Audio-Kontext hängt nach Unterbrechung:** `keepAlive()` prüft alle 2 s (und beim Zurückkehren in die App), ob der Kontext `running` ist, setzt ihn sonst fort und startet pausierten Podcast/Radio wieder. Im Browser getestet: von außen angehaltener Kontext läuft nach <= 3 s wieder.
-- **Gong:** wie schon in Schmieren-Dehn jetzt auch in Morgendehnen als einmal berechnete Klangdatei statt Oszillator-/Filter-/WaveShaper-Kette (Spitze 0,95).
-- Hinweis: Die GitHub-Action für die Podcast-Daten läuft laut Verlauf nicht um 04:30/05:30 UTC, sondern oft erst am Abend (ca. 20–22 UTC); morgens liegen also meist die Daten vom Vorabend vor.
-
-### Lo-Fi: Begrüßung abgeschnitten, kein Gong (Dezember)
-Ursache: Die lange Begrüßung („Guten Morgen. Los geht’s mit …“, ca. 10–11 s) lief länger als die erste Vorbereitung (10 s); die nächste Ansage („Und halten …“) brach sie ab. Bei Podcast/Radio wird nur der Name gesprochen, dort trat es nicht auf.
-- **Warteschlange:** `sayAfter(text)` wartet, bis die laufende Ansage zu Ende ist, statt sie abzubrechen. Gilt für „Und halten + Anleitung“ in Lo-Fi (beide Versionen; in Schmieren-Dehn auch bei Wellness).
-- **Gong in Lo-Fi (nur Morgendehnen):** am Pausenanfang (nach 1,2–1,5 s folgt die gesprochene Ansage) und am Pausenende (kein Gong, wenn gerade noch eine Ansage läuft; dann kommt die Anleitung danach). Im Browser getestet: Begrüßung 10,6 s ohne Abbruch, danach sofort „Und halten …“. Nicht auf dem iPhone getestet.
+### Zurückgenommen (14.12.): Ton-Änderungen
+Zwei Commits (7be8002 „Ton-Aussetzer …“ und 21a4718 „Lo-Fi: Begrüßung …“) wurden zurückgenommen, weil auf dem iPhone danach die Begrüßung abgehackt klang und die Musik verschwand. Sie enthielten: Gong als berechnete Klangdatei, 80 ms Wartezeit vor `speak()` mit 3-s-Sicherung, `keepAlive()` (alle 2 s `resume()`), eine Warteschlange `sayAfter()` und einen Gong in Lo-Fi. Alles ohne Test am iPhone entstanden. Stand jetzt wieder wie vor dem 14.12. (Mattenübungen in Schmieren-Dehn bleiben).
+Offen: „Ton geht nicht immer“ (genauer Zeitpunkt/Modus unbekannt) und die lange Lo-Fi-Begrüßung (ca. 10–11 s) gegenüber der ersten Vorbereitung (10 s), die von „Und halten …“ abgebrochen werden kann. Erst eingrenzen (Modus, Browser, wann genau), dann nur eine Änderung auf einmal.
