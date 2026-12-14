@@ -157,3 +157,8 @@ Symptom: „der Ton geht nicht immer“ (genauer nicht bekannt). Mögliche Ursac
 - **Audio-Kontext hängt nach Unterbrechung:** `keepAlive()` prüft alle 2 s (und beim Zurückkehren in die App), ob der Kontext `running` ist, setzt ihn sonst fort und startet pausierten Podcast/Radio wieder. Im Browser getestet: von außen angehaltener Kontext läuft nach <= 3 s wieder.
 - **Gong:** wie schon in Schmieren-Dehn jetzt auch in Morgendehnen als einmal berechnete Klangdatei statt Oszillator-/Filter-/WaveShaper-Kette (Spitze 0,95).
 - Hinweis: Die GitHub-Action für die Podcast-Daten läuft laut Verlauf nicht um 04:30/05:30 UTC, sondern oft erst am Abend (ca. 20–22 UTC); morgens liegen also meist die Daten vom Vorabend vor.
+
+### Lo-Fi: Begrüßung abgeschnitten, kein Gong (Dezember)
+Ursache: Die lange Begrüßung („Guten Morgen. Los geht’s mit …“, ca. 10–11 s) lief länger als die erste Vorbereitung (10 s); die nächste Ansage („Und halten …“) brach sie ab. Bei Podcast/Radio wird nur der Name gesprochen, dort trat es nicht auf.
+- **Warteschlange:** `sayAfter(text)` wartet, bis die laufende Ansage zu Ende ist, statt sie abzubrechen. Gilt für „Und halten + Anleitung“ in Lo-Fi (beide Versionen; in Schmieren-Dehn auch bei Wellness).
+- **Gong in Lo-Fi (nur Morgendehnen):** am Pausenanfang (nach 1,2–1,5 s folgt die gesprochene Ansage) und am Pausenende (kein Gong, wenn gerade noch eine Ansage läuft; dann kommt die Anleitung danach). Im Browser getestet: Begrüßung 10,6 s ohne Abbruch, danach sofort „Und halten …“. Nicht auf dem iPhone getestet.

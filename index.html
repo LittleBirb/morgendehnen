@@ -673,8 +673,11 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   }
   var hasSpeech = "speechSynthesis" in window, sayToken = 0, podHeld = false;
   // Bricht laufende Ansage ab; setzt den Podcast fort, falls er für die Ansage pausiert war.
+  var speakingNow = false, queuedText = null;
+  function sayAfter(text) { if (speakingNow) queuedText = text; else say(text); } // wartet, bis die laufende Ansage fertig ist
   function cancelSpeech(keepHeld) {
     sayToken++;
+    speakingNow = false; queuedText = null;
     if (hasSpeech) speechSynthesis.cancel();
     duck(false);
     if (podHeld && !keepHeld) { podHeld = false; podResume(); }
@@ -684,10 +687,12 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     cancelSpeech(pauseAudio);
     if (!voiceOn || !hasSpeech) { if (podHeld) { podHeld = false; podResume(); } return; }
     var my = sayToken, finished = false;
+    speakingNow = true;
     function done() {
       if (finished || my !== sayToken) return;
-      finished = true; duck(false);
+      finished = true; duck(false); speakingNow = false;
       if (podHeld) { podHeld = false; podResume(); }
+      if (queuedText) { var q = queuedText; queuedText = null; say(q); }
     }
     var u = new SpeechSynthesisUtterance(text);
     u.lang = "de-DE";
@@ -1121,14 +1126,24 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
           if (running && idx === i) say(s.ex.name + sideSpoken(s), true);
         }, 2000);
       }
-      else if (s.first) say("Als Nächstes: " + s.ex.name + sideSpoken(s) + ". " + s.ex.setup);
+      else if (s.first) {
+        cancelSpeech(); gong();
+        setTimeout(function () { if (running && idx === i) say("Als Nächstes: " + s.ex.name + sideSpoken(s) + ". " + s.ex.setup); }, 1500);
+      }
       else if (pod) { cancelSpeech(); gong(); }
-      else say("Seite wechseln. " + SIDE_SPOKEN[s.side] + ".");
+      else {
+        cancelSpeech(); gong();
+        setTimeout(function () { if (running && idx === i) say("Seite wechseln. " + SIDE_SPOKEN[s.side] + "."); }, 1200);
+      }
     } else {
       el.phase.textContent = "Halten";
       el.cue.textContent = s.ex.cue;
       el.next.textContent = nextLabel(i);
-      if (mood === "lofi") say("Und halten. " + s.ex.cue);
+      if (mood === "lofi") {
+        var busy = speakingNow; // läuft noch die Begrüßung/Erklärung, kein Gong darüber und die Anleitung kommt danach
+        if (!busy) gong();
+        setTimeout(function () { if (running && idx === i) sayAfter("Und halten. " + s.ex.cue); }, busy ? 0 : 1300);
+      }
       else if (!podHeld) gong(); // Pausenende: los geht's (nicht, wenn gerade noch eine Ansage läuft)
     }
   }
