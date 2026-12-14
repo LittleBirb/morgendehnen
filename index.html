@@ -863,7 +863,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   // iOS kann die Web-Audio-Musik waehrend der Sprachausgabe lautlos kappen, obwohl der Kontext "running" meldet.
   // Nach jeder Ansage: kurz anhalten und neu starten, bei Bedarf wiederholen.
   function kickMusic() {
-    if (!(mood === "lofi")) return;
+    if (!(mood === "lofi") || mediaMusic) return;
     setTimeout(function () {
       try {
         if (!running || !actx || pausedAt !== null) return;
@@ -876,7 +876,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   function rearmIOSAudio() {
     try {
       if (!running) return;
-      if (silentEl && silentEl.paused) { var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); }
+      if (silentEl && silentEl.paused && pausedAt === null) { var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); }
       if (actx && actx.state !== "running" && pausedAt === null) actx.resume();
     } catch (e) {}
   }
@@ -973,7 +973,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     }
   }
   function musicTarget() { return musicMuted ? 0 : MUSIC_VOL; }
-  function startMusic() {
+  function startMusicWA() {
     if (!actx || schedTimer) return;
     if (!crackleSrc) startCrackle();
     nextTime = actx.currentTime + 0.1; step16 = 0; chordIdx = 0;
@@ -981,17 +981,89 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     musicBus.gain.cancelScheduledValues(actx.currentTime);
     musicBus.gain.setTargetAtTime(musicTarget(), actx.currentTime, 0.8);
   }
-  function stopMusic() {
+  function stopMusicWA() {
     if (!actx) return;
     musicBus.gain.cancelScheduledValues(actx.currentTime);
     musicBus.gain.setTargetAtTime(0, actx.currentTime, 0.6);
     var timer = schedTimer; schedTimer = null;
     setTimeout(function () { if (timer) clearInterval(timer); if (!schedTimer && crackleSrc) { try { crackleSrc.stop(); } catch (e) {} crackleSrc = null; } }, 2500);
   }
-  function duck(on) {
+  function duckWA(on) {
     if (!actx || !schedTimer) return;
     musicBus.gain.setTargetAtTime(on ? musicTarget() * 0.35 : musicTarget(), actx.currentTime, 0.15);
   }
+
+
+  /* Lo-Fi als Audiodatei: iOS kappt Web-Audio waehrend der Sprachausgabe. Deshalb wird die Musik einmal vorab
+     berechnet (OfflineAudioContext) und wie ein Podcast ueber ein Audio-Element abgespielt (das stille Element wird getauscht). */
+  var mediaMusic = false, lofiPromise = null, silentSrc = null;
+  function renderLofi() {
+    if (lofiPromise) return lofiPromise;
+    lofiPromise = new Promise(function (resolve, reject) {
+      var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!OAC) { reject(); return; }
+      var sr = 22050, lead = 0.1, steps128 = 128, loopLen = steps128 * SIX, tail = 2.5;
+      var off = new OAC(1, Math.ceil((lead + loopLen + tail) * sr), sr);
+      var sv = { a: actx, b: musicBus, n: noiseBuf, c: crackleSrc, st: step16, ci: chordIdx };
+      function restore() { actx = sv.a; musicBus = sv.b; noiseBuf = sv.n; crackleSrc = sv.c; step16 = sv.st; chordIdx = sv.ci; }
+      try {
+        actx = off;
+        var warm = off.createBiquadFilter(); warm.type = "lowpass"; warm.frequency.value = 2000; warm.Q.value = 0.6;
+        musicBus = off.createGain(); musicBus.gain.value = MUSIC_VOL;
+        musicBus.connect(warm); warm.connect(off.destination);
+        noiseBuf = off.createBuffer(1, sr, sr);
+        var nd = noiseBuf.getChannelData(0);
+        for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+        crackleSrc = null; startCrackle();
+        for (var k = 0; k < steps128; k++) { chordIdx = Math.floor(k / 16) % CHORDS.length; scheduleStep(k % 16, lead + k * SIX); }
+      } catch (e) { restore(); reject(e); return; }
+      restore();
+      function done(buf) {
+        try {
+          var d = buf.getChannelData(0), o = Math.round(lead * sr), n = Math.round(loopLen * sr), t = Math.round(tail * sr);
+          var out = new Float32Array(n), peak = 0;
+          for (var i = 0; i < n; i++) out[i] = d[o + i] || 0;
+          for (var j = 0; j < t && j < n; j++) out[j] += d[o + n + j] || 0;
+          for (var m = 0; m < n; m++) { var a = Math.abs(out[m]); if (a > peak) peak = a; }
+          var sc = peak > 0.9 ? 0.9 / peak : 1;
+          var wav = new ArrayBuffer(44 + n * 2), v = new DataView(wav);
+          function str(p, s) { for (var q = 0; q < s.length; q++) v.setUint8(p + q, s.charCodeAt(q)); }
+          str(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); str(8, "WAVE"); str(12, "fmt ");
+          v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+          v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+          str(36, "data"); v.setUint32(40, n * 2, true);
+          for (var w = 0; w < n; w++) v.setInt16(44 + w * 2, Math.max(-1, Math.min(1, out[w] * sc)) * 32767, true);
+          resolve(URL.createObjectURL(new Blob([wav], { type: "audio/wav" })));
+        } catch (e2) { reject(e2); }
+      }
+      var pr = off.startRendering();
+      if (pr && pr.then) pr.then(done, reject); else off.oncomplete = function (ev) { done(ev.renderedBuffer); };
+    });
+    return lofiPromise;
+  }
+  function fallbackWA() { if (!mediaMusic) return; mediaMusic = false; schedTimer = null; startMusicWA(); }
+  function startMusic() {
+    if (schedTimer) return;
+    if (!silentEl || !(window.OfflineAudioContext || window.webkitOfflineAudioContext)) { startMusicWA(); return; }
+    mediaMusic = true; schedTimer = -1;
+    renderLofi().then(function (url) {
+      if (!mediaMusic) return;
+      if (!silentSrc) silentSrc = silentEl.src;
+      silentEl.src = url; silentEl.loop = true; silentEl.muted = musicMuted;
+      var p = silentEl.play(); if (p && p.catch) p.catch(fallbackWA);
+    }).catch(fallbackWA);
+  }
+  function stopMusic() {
+    if (mediaMusic) {
+      mediaMusic = false; schedTimer = null;
+      try { if (silentEl && silentSrc) { silentEl.src = silentSrc; silentEl.muted = false; var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+      return;
+    }
+    stopMusicWA();
+  }
+  function duck(on) { if (mediaMusic) return; duckWA(on); }
+  function mediaMusicPause() { if (mediaMusic && silentEl) silentEl.pause(); }
+  function mediaMusicResume() { if (mediaMusic && silentEl) { var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); } }
 
   /* ---------- Bildschirm wach halten ---------- */
   var wakeLock = null;
@@ -1236,7 +1308,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   el.stopAudio.addEventListener("click", endAfterglow);
   document.getElementById("skip").addEventListener("click", function () {
     if (!running) return;
-    if (pausedAt !== null) { pausedTotal += performance.now() - pausedAt; pausedAt = null; pauseBtn.textContent = "Pause"; if (actx) actx.resume(); podResume(); }
+    if (pausedAt !== null) { pausedTotal += performance.now() - pausedAt; pausedAt = null; pauseBtn.textContent = "Pause"; if (actx) actx.resume(); podResume(); mediaMusicResume(); }
     if (idx + 1 < steps.length) startStep(idx + 1); else finish();
   });
   function togglePause() {
@@ -1251,13 +1323,14 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
       cancelSpeech(true); podHeld = false;
       podPause();
       if (actx) actx.suspend();
+      mediaMusicPause();
       unlockScreen();
     } else {
       pausedTotal += performance.now() - pausedAt;
       pausedAt = null;
       pauseBtn.textContent = "Pause";
       if (actx) actx.resume();
-      podResume();
+      podResume(); mediaMusicResume();
       lockScreen();
     }
   }
@@ -1266,6 +1339,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     soundMuted = !soundMuted; setMuteLabel();
     musicMuted = soundMuted;
     podEl.muted = soundMuted;
+    if (mediaMusic && silentEl) silentEl.muted = musicMuted;
     if (!actx) return;
     if (mood === "lofi" && !schedTimer && !musicMuted) startMusic();
     musicBus.gain.setTargetAtTime(musicTarget(), actx.currentTime, 0.3);
