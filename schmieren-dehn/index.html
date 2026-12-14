@@ -911,16 +911,18 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     if (hasSpeech) speechSynthesis.cancel();
     duck(false);
     if (podHeld && !keepHeld) { podHeld = false; podResume(); }
+    if (musicHeld && !keepHeld) { musicHeld = false; mediaMusicResume(); }
   }
   // pauseAudio: Podcast/Radio während der Ansage anhalten (iOS kann nicht ducken).
   function say(text, pauseAudio) {
-    cancelSpeech(pauseAudio);
-    if (!voiceOn || !hasSpeech) { if (podHeld) { podHeld = false; podResume(); } return; }
+    cancelSpeech(pauseAudio || mediaMusic);
+    if (!voiceOn || !hasSpeech) { if (podHeld) { podHeld = false; podResume(); } if (musicHeld) { musicHeld = false; mediaMusicResume(); } return; }
     var my = sayToken, finished = false;
     function done() {
       if (finished || my !== sayToken) return;
       finished = true; duck(false); rearmIOSAudio(); kickMusic();
       if (podHeld) { podHeld = false; podResume(); }
+      if (musicHeld) { musicHeld = false; mediaMusicResume(); }
     }
     var u = new SpeechSynthesisUtterance(text);
     u.lang = "de-DE";
@@ -930,6 +932,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     u.onend = done;
     u.onerror = done;
     if (pauseAudio) { podHeld = true; podPause(); setTimeout(done, 30000); }
+    if (mediaMusic) { musicHeld = true; mediaMusicPause(); setTimeout(done, 30000); } // wie beim Podcast: Musik waehrend der Ansage anhalten
     speechSynthesis.speak(u);
   }
 
@@ -1109,7 +1112,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   function rearmIOSAudio() {
     try {
       if (!running) return;
-      if (silentEl && silentEl.paused && pausedAt === null) { var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); }
+      if (silentEl && silentEl.paused && pausedAt === null && !musicHeld) { var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); }
       if (actx && actx.state !== "running" && pausedAt === null) actx.resume();
     } catch (e) {}
   }
@@ -1308,7 +1311,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
 
   /* Musik als Audiodatei: iOS kappt Web-Audio waehrend der Sprachausgabe. Deshalb wird die Musik einmal vorab
      berechnet (OfflineAudioContext) und wie ein Podcast ueber ein Audio-Element abgespielt (das stille Element wird getauscht). */
-  var mediaMusic = false, mediaStyle = null, renderCache = {}, silentSrc = null;
+  var musicHeld = false, mediaMusic = false, mediaStyle = null, renderCache = {}, silentSrc = null;
   function renderMusic(style) {
     if (renderCache[style]) return renderCache[style];
     renderCache[style] = new Promise(function (resolve, reject) {
@@ -1368,6 +1371,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
       if (!mediaMusic) return;
       if (!silentSrc) silentSrc = silentEl.src;
       silentEl.src = url; silentEl.loop = true; silentEl.muted = musicMuted;
+      if (musicHeld) return; // laeuft gerade eine Ansage: die Musik startet erst danach (mediaMusicResume)
       var p = silentEl.play(); if (p && p.catch) p.catch(fallbackWA);
     }).catch(fallbackWA);
   }
@@ -1382,6 +1386,19 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   function duck(on) { if (mediaMusic) return; duckWA(on); }
   function mediaMusicPause() { if (mediaMusic && silentEl) silentEl.pause(); }
   function mediaMusicResume() { if (mediaMusic && silentEl) { var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); } }
+
+
+  /* Kleine Statuszeile (nur bei Musik aus der App), damit man am Handy sieht, was der Ton gerade macht */
+  var dbgEl = document.createElement("div");
+  dbgEl.style.cssText = "font-size:11px;opacity:.55;text-align:center;margin-top:6px;min-height:14px";
+  setTimeout(function () { var host = el.now && el.now.parentNode; if (host) host.appendChild(dbgEl); }, 0);
+  setInterval(function () {
+    if (!running || !(isSynth())) { dbgEl.textContent = ""; return; }
+    var s = "v4 · ";
+    if (mediaMusic && silentEl) s += "Musik-Datei " + (silentEl.paused ? (musicHeld ? "pausiert (Ansage)" : "PAUSIERT") : "läuft " + Math.floor(silentEl.currentTime) + " s") + (silentEl.muted ? " · stumm" : "");
+    else s += "Web-Audio " + (actx ? actx.state : "-");
+    dbgEl.textContent = s;
+  }, 1000);
 
   /* ---------- Bildschirm wach halten ---------- */
   var wakeLock = null;
