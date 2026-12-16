@@ -677,19 +677,17 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     sayToken++;
     if (hasSpeech) speechSynthesis.cancel();
     duck(false);
-    if (podHeld && !keepHeld) podRelease();
-    if (musicHeld && !keepHeld) { musicHeld = false; mediaMusicResume(); }
+    if (podHeld && !keepHeld) { podHeld = false; podResume(); }
   }
   // pauseAudio: Podcast/Radio während der Ansage anhalten (iOS kann nicht ducken).
   function say(text, pauseAudio) {
-    cancelSpeech(pauseAudio || mediaMusic);
-    if (!voiceOn || !hasSpeech) { if (podHeld) podRelease(); if (musicHeld) { musicHeld = false; mediaMusicResume(); } return; }
-    var my = sayToken, finished = false; lastSayAt = performance.now();
+    cancelSpeech(pauseAudio);
+    if (!voiceOn || !hasSpeech) { if (podHeld) { podHeld = false; podResume(); } return; }
+    var my = sayToken, finished = false;
     function done() {
       if (finished || my !== sayToken) return;
-      finished = true; duck(false); rearmIOSAudio(); kickMusic();
-      if (podHeld) podRelease();
-      if (musicHeld) { musicHeld = false; mediaMusicResume(); }
+      finished = true; duck(false);
+      if (podHeld) { podHeld = false; podResume(); }
     }
     var u = new SpeechSynthesisUtterance(text);
     u.lang = "de-DE";
@@ -698,8 +696,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     u.onstart = function () { if (my === sayToken) duck(true); };
     u.onend = done;
     u.onerror = done;
-    if (pauseAudio) { podHeld = true; podHold(); setTimeout(done, Math.min(30000, 3500 + text.length * 90)); }
-    if (mediaMusic) { musicHeld = true; mediaMusicPause(); setTimeout(done, 30000); } // wie beim Podcast: Musik waehrend der Ansage anhalten
+    if (pauseAudio) { podHeld = true; podPause(); setTimeout(done, 30000); }
     speechSynthesis.speak(u);
   }
 
@@ -714,14 +711,8 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   podEl.addEventListener("error", function () {
     if (podActive && running) fallbackToLofi("Der Ton lädt nicht – es läuft Lo-Fi.");
   });
-  var podEarly = 0;
   podEl.addEventListener("ended", function () {
-    if (!(podActive && running && !podIsLive)) return;
-    // iOS meldet "ended" teils schon nach 0 s (z. B. bei Unterbrechung durch die Sprachausgabe): dann neu starten statt Lo-Fi.
-    var d = podEl.duration, t = podEl.currentTime;
-    var real = isFinite(d) && d > 30 && t >= d - 5;
-    if (!real && podEarly < 3) { podEarly++; if (!(d > 0)) podEl.load(); podKick(); return; }
-    fallbackToLofi("Die Folge ist zu Ende – es läuft Lo-Fi. (" + Math.floor(t) + " von " + (isFinite(d) ? Math.floor(d) : "?") + " s)");
+    if (podActive && running && !podIsLive) fallbackToLofi("Die Folge ist zu Ende – es läuft Lo-Fi.");
   });
   function podPlay() {
     var p = podEl.play();
@@ -736,23 +727,13 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     if (podIsLive) podEl.src = podUrl; // Livestream nach Pause neu verbinden
     podPlay();
   }
-  // Bei Ansagen den Podcast nur stummschalten (iOS: volume ist nicht regelbar, muted schon). So bleibt er geladen und
-  // laeuft weiter, und es ist kein play() ohne Tipp-Geste noetig, das iOS gern ablehnt.
-  function podKick() { var p = podEl.play(); if (p && p.catch) p.catch(function () {}); }
-  function podHold() { if (podActive) podEl.muted = true; }
-  function podRelease() {
-    podHeld = false;
-    if (!podActive) return;
-    podEl.muted = soundMuted;
-    if (podEl.paused && (running || afterglow) && pausedAt === null && !podEl.ended) podKick();
-  }
   function podStop() {
     podActive = false; podHeld = false;
     clearTimeout(podHealth);
     podEl.pause(); podEl.removeAttribute("src"); podEl.load();
   }
   function startPod(ep, live) {
-    podActive = true; podReady = false; podEarly = 0; podUrl = ep.audio; podIsLive = !!live;
+    podActive = true; podReady = false; podUrl = ep.audio; podIsLive = !!live;
     podEl.muted = false;
     podEl.src = podUrl;
     podPlay();
@@ -871,34 +852,11 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
         silentEl = new Audio("data:audio/wav;base64," + btoa(bin));
         silentEl.loop = true;
         silentEl.setAttribute("playsinline", "");
-        silentEl.addEventListener("pause", function () { setTimeout(rearmIOSAudio, 50); }); // iOS pausiert es, wenn die Sprachausgabe startet
       }
       var p = silentEl.play(); if (p && p.catch) p.catch(function () {});
     } catch (e) {}
   }
   function releaseIOSAudio() { try { if (silentEl) silentEl.pause(); } catch (e) {} }
-  // iOS pausiert das stille Hintergrund-Audio, sobald die Sprachausgabe startet. Ohne es schaltet der Stummschalter
-  // die Web-Audio-Musik stumm (Lo-Fi/Wellness verschwindet nach der ersten Ansage). Deshalb sofort wieder starten.
-  // iOS kann die Web-Audio-Musik waehrend der Sprachausgabe lautlos kappen, obwohl der Kontext "running" meldet.
-  // Nach jeder Ansage: kurz anhalten und neu starten, bei Bedarf wiederholen.
-  function kickMusic() {
-    if (!(mood === "lofi") || mediaMusic) return;
-    setTimeout(function () {
-      try {
-        if (!running || !actx || pausedAt !== null) return;
-        actx.suspend().then(function () { return actx.resume(); }).catch(function () { try { actx.resume(); } catch (e) {} });
-        setTimeout(function () { if (running && actx && pausedAt === null && actx.state !== "running") actx.resume(); }, 1200);
-        setTimeout(function () { if (running && actx && pausedAt === null && actx.state !== "running") actx.resume(); }, 2600);
-      } catch (e) {}
-    }, 300);
-  }
-  function rearmIOSAudio() {
-    try {
-      if (!running) return;
-      if (silentEl && silentEl.paused && pausedAt === null && !musicHeld) { var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); }
-      if (actx && actx.state !== "running" && pausedAt === null) actx.resume();
-    } catch (e) {}
-  }
 
   function initAudio() {
     if (actx) return;
@@ -992,7 +950,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     }
   }
   function musicTarget() { return musicMuted ? 0 : MUSIC_VOL; }
-  function startMusicWA() {
+  function startMusic() {
     if (!actx || schedTimer) return;
     if (!crackleSrc) startCrackle();
     nextTime = actx.currentTime + 0.1; step16 = 0; chordIdx = 0;
@@ -1000,119 +958,17 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     musicBus.gain.cancelScheduledValues(actx.currentTime);
     musicBus.gain.setTargetAtTime(musicTarget(), actx.currentTime, 0.8);
   }
-  function stopMusicWA() {
+  function stopMusic() {
     if (!actx) return;
     musicBus.gain.cancelScheduledValues(actx.currentTime);
     musicBus.gain.setTargetAtTime(0, actx.currentTime, 0.6);
     var timer = schedTimer; schedTimer = null;
     setTimeout(function () { if (timer) clearInterval(timer); if (!schedTimer && crackleSrc) { try { crackleSrc.stop(); } catch (e) {} crackleSrc = null; } }, 2500);
   }
-  function duckWA(on) {
+  function duck(on) {
     if (!actx || !schedTimer) return;
     musicBus.gain.setTargetAtTime(on ? musicTarget() * 0.35 : musicTarget(), actx.currentTime, 0.15);
   }
-
-
-  /* Lo-Fi als Audiodatei: iOS kappt Web-Audio waehrend der Sprachausgabe. Deshalb wird die Musik einmal vorab
-     berechnet (OfflineAudioContext) und wie ein Podcast ueber ein Audio-Element abgespielt (das stille Element wird getauscht). */
-  var lastSayAt = 0, musicErr = '', musicHeld = false, mediaMusic = false, lofiPromise = null, silentSrc = null;
-  function renderLofi() {
-    if (lofiPromise) return lofiPromise;
-    lofiPromise = new Promise(function (resolve, reject) {
-      var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-      if (!OAC) { reject(); return; }
-      var sr = 22050, lead = 0.1, steps128 = 128, loopLen = steps128 * SIX, tail = 2.5;
-      var off = new OAC(1, Math.ceil((lead + loopLen + tail) * sr), sr);
-      var sv = { a: actx, b: musicBus, n: noiseBuf, c: crackleSrc, st: step16, ci: chordIdx };
-      function restore() { actx = sv.a; musicBus = sv.b; noiseBuf = sv.n; crackleSrc = sv.c; step16 = sv.st; chordIdx = sv.ci; }
-      try {
-        actx = off;
-        var warm = off.createBiquadFilter(); warm.type = "lowpass"; warm.frequency.value = 2000; warm.Q.value = 0.6;
-        musicBus = off.createGain(); musicBus.gain.value = MUSIC_VOL;
-        musicBus.connect(warm); warm.connect(off.destination);
-        noiseBuf = off.createBuffer(1, sr, sr);
-        var nd = noiseBuf.getChannelData(0);
-        for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-        crackleSrc = null; startCrackle();
-        for (var k = 0; k < steps128; k++) { chordIdx = Math.floor(k / 16) % CHORDS.length; scheduleStep(k % 16, lead + k * SIX); }
-      } catch (e) { restore(); reject(e); return; }
-      restore();
-      function done(buf) {
-        try {
-          var d = buf.getChannelData(0), o = Math.round(lead * sr), n = Math.round(loopLen * sr), t = Math.round(tail * sr);
-          var out = new Float32Array(n), peak = 0;
-          for (var i = 0; i < n; i++) out[i] = d[o + i] || 0;
-          for (var j = 0; j < t && j < n; j++) out[j] += d[o + n + j] || 0;
-          for (var m = 0; m < n; m++) { var a = Math.abs(out[m]); if (a > peak) peak = a; }
-          var sc = peak > 0.9 ? 0.9 / peak : 1;
-          var wav = new ArrayBuffer(44 + n * 2), v = new DataView(wav);
-          function str(p, s) { for (var q = 0; q < s.length; q++) v.setUint8(p + q, s.charCodeAt(q)); }
-          str(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); str(8, "WAVE"); str(12, "fmt ");
-          v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-          v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
-          str(36, "data"); v.setUint32(40, n * 2, true);
-          for (var w = 0; w < n; w++) v.setInt16(44 + w * 2, Math.max(-1, Math.min(1, out[w] * sc)) * 32767, true);
-          resolve(URL.createObjectURL(new Blob([wav], { type: "audio/wav" })));
-        } catch (e2) { reject(e2); }
-      }
-      var pr = off.startRendering();
-      if (pr && pr.then) pr.then(done, reject); else off.oncomplete = function (ev) { done(ev.renderedBuffer); };
-    });
-    return lofiPromise;
-  }
-  function fallbackWA() { if (!mediaMusic) return; mediaMusic = false; schedTimer = null; startMusicWA(); }
-  function startMusic() {
-    if (schedTimer) return;
-    if (!silentEl || !(window.OfflineAudioContext || window.webkitOfflineAudioContext)) { startMusicWA(); return; }
-    mediaMusic = true; schedTimer = -1;
-    renderLofi().then(function (url) {
-      if (!mediaMusic) return;
-      if (!silentSrc) silentSrc = silentEl.src;
-      silentEl.src = url; silentEl.loop = true; silentEl.muted = musicMuted;
-      if (musicHeld) return; // laeuft gerade eine Ansage: die Musik startet erst danach (mediaMusicResume)
-      var p = silentEl.play(); if (p && p.catch) p.catch(fallbackWA);
-    }).catch(fallbackWA);
-  }
-  function stopMusic() {
-    if (mediaMusic) {
-      mediaMusic = false; schedTimer = null;
-      try { if (silentEl && silentSrc) { silentEl.src = silentSrc; silentEl.muted = false; var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
-      return;
-    }
-    stopMusicWA();
-  }
-  function duck(on) { if (mediaMusic) return; duckWA(on); }
-  function mediaMusicPause() { if (mediaMusic && silentEl) silentEl.pause(); }
-  function mediaMusicResume() {
-    if (!(mediaMusic && silentEl)) return;
-    var p = silentEl.play();
-    if (p && p.catch) p.catch(function (e) {
-      musicErr = (e && e.name) || "Fehler"; // sichtbar in der Statuszeile; ein zweiter Versuch nach 0,5 s
-      setTimeout(function () {
-        if (mediaMusic && !musicHeld && running && pausedAt === null && silentEl.paused) { var q = silentEl.play(); if (q && q.catch) q.catch(function (e2) { musicErr = (e2 && e2.name) || "Fehler"; }); }
-      }, 500);
-    });
-  }
-
-
-  /* Kleine Statuszeile (nur bei Musik aus der App), damit man am Handy sieht, was der Ton gerade macht */
-  var dbgEl = document.createElement("div");
-  dbgEl.style.cssText = "font-size:11px;opacity:.55;text-align:center;margin-top:6px;min-height:14px";
-  setTimeout(function () { var host = el.now && el.now.parentNode; if (host) host.appendChild(dbgEl); }, 0);
-  setInterval(function () {
-    if (running && pausedAt === null && hasSpeech && !speechSynthesis.speaking && !speechSynthesis.pending && performance.now() - lastSayAt > 2500) {
-      if (musicHeld) { musicHeld = false; mediaMusicResume(); }
-      if (podHeld) podRelease();
-    }
-    if (running && pausedAt === null && mediaMusic && !musicHeld && silentEl && silentEl.paused) mediaMusicResume();
-    if (running && pausedAt === null && podActive && !podHeld && podEl.paused && !podEl.ended) podKick();
-    if (!running || !(mood === "lofi" || podActive)) { dbgEl.textContent = ""; return; }
-    var s = "v7 · ";
-    if (mediaMusic && silentEl) s += "Musik-Datei " + (silentEl.paused ? (musicHeld ? "pausiert (Ansage)" : "PAUSIERT") : "läuft " + Math.floor(silentEl.currentTime) + " s") + (silentEl.muted ? " · stumm" : "") + (musicErr ? " · Fehler: " + musicErr : "");
-    else if (podActive) s += "Podcast " + (podEl.paused ? "PAUSIERT" : "läuft " + Math.floor(podEl.currentTime) + " s") + " von " + (isFinite(podEl.duration) ? Math.floor(podEl.duration) : "?") + (podEl.muted ? " · stumm" : "") + " · rs" + podEl.readyState + (podEl.error ? " · Fehler " + podEl.error.code : "") + (podEarly ? " · Neustart " + podEarly : "");
-    else s += "Web-Audio " + (actx ? actx.state : "-");
-    dbgEl.textContent = s;
-  }, 1000);
 
   /* ---------- Bildschirm wach halten ---------- */
   var wakeLock = null;
@@ -1357,7 +1213,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   el.stopAudio.addEventListener("click", endAfterglow);
   document.getElementById("skip").addEventListener("click", function () {
     if (!running) return;
-    if (pausedAt !== null) { pausedTotal += performance.now() - pausedAt; pausedAt = null; pauseBtn.textContent = "Pause"; if (actx) actx.resume(); podResume(); mediaMusicResume(); }
+    if (pausedAt !== null) { pausedTotal += performance.now() - pausedAt; pausedAt = null; pauseBtn.textContent = "Pause"; if (actx) actx.resume(); podResume(); }
     if (idx + 1 < steps.length) startStep(idx + 1); else finish();
   });
   function togglePause() {
@@ -1369,17 +1225,16 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     if (pausedAt === null) {
       pausedAt = performance.now();
       pauseBtn.textContent = "Weiter";
-      cancelSpeech(true); podHeld = false; podEl.muted = soundMuted;
+      cancelSpeech(true); podHeld = false;
       podPause();
       if (actx) actx.suspend();
-      mediaMusicPause();
       unlockScreen();
     } else {
       pausedTotal += performance.now() - pausedAt;
       pausedAt = null;
       pauseBtn.textContent = "Pause";
       if (actx) actx.resume();
-      podResume(); mediaMusicResume();
+      podResume();
       lockScreen();
     }
   }
@@ -1388,7 +1243,6 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     soundMuted = !soundMuted; setMuteLabel();
     musicMuted = soundMuted;
     podEl.muted = soundMuted;
-    if (mediaMusic && silentEl) silentEl.muted = musicMuted;
     if (!actx) return;
     if (mood === "lofi" && !schedTimer && !musicMuted) startMusic();
     musicBus.gain.setTargetAtTime(musicTarget(), actx.currentTime, 0.3);
