@@ -714,8 +714,13 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   podEl.addEventListener("error", function () {
     if (podActive && running) fallbackToLofi("Der Ton lädt nicht – es läuft Lo-Fi.");
   });
+  var podEarly = 0;
   podEl.addEventListener("ended", function () {
-    if (podActive && running && !podIsLive) fallbackToLofi("Die Folge ist zu Ende – es läuft Lo-Fi.");
+    if (!(podActive && running && !podIsLive)) return;
+    // iOS meldet "ended" teils schon nach 0 s (z. B. bei Unterbrechung durch die Sprachausgabe): dann neu starten statt Lo-Fi.
+    var d = podEl.duration, t = podEl.currentTime;
+    if (isFinite(d) && d > 30 && t < d - 5 && podEarly < 3) { podEarly++; podPlay(); return; }
+    fallbackToLofi("Die Folge ist zu Ende – es läuft Lo-Fi. (" + Math.floor(t) + " von " + (isFinite(d) ? Math.floor(d) : "?") + " s)");
   });
   function podPlay() {
     var p = podEl.play();
@@ -745,7 +750,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     podEl.pause(); podEl.removeAttribute("src"); podEl.load();
   }
   function startPod(ep, live) {
-    podActive = true; podReady = false; podUrl = ep.audio; podIsLive = !!live;
+    podActive = true; podReady = false; podEarly = 0; podUrl = ep.audio; podIsLive = !!live;
     podEl.muted = false;
     podEl.src = podUrl;
     podPlay();
@@ -1098,9 +1103,10 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
       if (podHeld) podRelease();
     }
     if (running && pausedAt === null && mediaMusic && !musicHeld && silentEl && silentEl.paused) mediaMusicResume();
-    if (!running || !(mood === "lofi")) { dbgEl.textContent = ""; return; }
-    var s = "v5 · ";
+    if (!running || !(mood === "lofi" || podActive)) { dbgEl.textContent = ""; return; }
+    var s = "v6 · ";
     if (mediaMusic && silentEl) s += "Musik-Datei " + (silentEl.paused ? (musicHeld ? "pausiert (Ansage)" : "PAUSIERT") : "läuft " + Math.floor(silentEl.currentTime) + " s") + (silentEl.muted ? " · stumm" : "") + (musicErr ? " · Fehler: " + musicErr : "");
+    else if (podActive) s += "Podcast " + (podEl.paused ? "PAUSIERT" : "läuft " + Math.floor(podEl.currentTime) + " s") + " von " + (isFinite(podEl.duration) ? Math.floor(podEl.duration) : "?") + (podEl.muted ? " · stumm" : "") + (podEl.error ? " · Fehler " + podEl.error.code : "") + (podEarly ? " · Neustart " + podEarly : "");
     else s += "Web-Audio " + (actx ? actx.state : "-");
     dbgEl.textContent = s;
   }, 1000);
