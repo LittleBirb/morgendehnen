@@ -910,18 +910,18 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     sayToken++;
     if (hasSpeech) speechSynthesis.cancel();
     duck(false);
-    if (podHeld && !keepHeld) { podHeld = false; podResume(); }
+    if (podHeld && !keepHeld) podRelease();
     if (musicHeld && !keepHeld) { musicHeld = false; mediaMusicResume(); }
   }
   // pauseAudio: Podcast/Radio während der Ansage anhalten (iOS kann nicht ducken).
   function say(text, pauseAudio) {
     cancelSpeech(pauseAudio || mediaMusic);
-    if (!voiceOn || !hasSpeech) { if (podHeld) { podHeld = false; podResume(); } if (musicHeld) { musicHeld = false; mediaMusicResume(); } return; }
-    var my = sayToken, finished = false;
+    if (!voiceOn || !hasSpeech) { if (podHeld) podRelease(); if (musicHeld) { musicHeld = false; mediaMusicResume(); } return; }
+    var my = sayToken, finished = false; lastSayAt = performance.now();
     function done() {
       if (finished || my !== sayToken) return;
       finished = true; duck(false); rearmIOSAudio(); kickMusic();
-      if (podHeld) { podHeld = false; podResume(); }
+      if (podHeld) podRelease();
       if (musicHeld) { musicHeld = false; mediaMusicResume(); }
     }
     var u = new SpeechSynthesisUtterance(text);
@@ -931,7 +931,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     u.onstart = function () { if (my === sayToken) duck(true); };
     u.onend = done;
     u.onerror = done;
-    if (pauseAudio) { podHeld = true; podPause(); setTimeout(done, 30000); }
+    if (pauseAudio) { podHeld = true; podHold(); setTimeout(done, 30000); }
     if (mediaMusic) { musicHeld = true; mediaMusicPause(); setTimeout(done, 30000); } // wie beim Podcast: Musik waehrend der Ansage anhalten
     speechSynthesis.speak(u);
   }
@@ -962,6 +962,15 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     if (!podActive || (!running && !afterglow) || pausedAt !== null) return;
     if (podIsLive) podEl.src = podUrl; // Livestream nach Pause neu verbinden
     podPlay();
+  }
+  // Bei Ansagen den Podcast nur stummschalten (iOS: volume ist nicht regelbar, muted schon). So bleibt er geladen und
+  // laeuft weiter, und es ist kein play() ohne Tipp-Geste noetig, das iOS gern ablehnt.
+  function podHold() { if (podActive) podEl.muted = true; }
+  function podRelease() {
+    podHeld = false;
+    if (!podActive) return;
+    podEl.muted = soundMuted;
+    if (podEl.paused && (running || afterglow) && pausedAt === null && !podEl.ended) podPlay();
   }
   function podStop() {
     podActive = false; podHeld = false;
@@ -1311,7 +1320,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
 
   /* Musik als Audiodatei: iOS kappt Web-Audio waehrend der Sprachausgabe. Deshalb wird die Musik einmal vorab
      berechnet (OfflineAudioContext) und wie ein Podcast ueber ein Audio-Element abgespielt (das stille Element wird getauscht). */
-  var musicHeld = false, mediaMusic = false, mediaStyle = null, renderCache = {}, silentSrc = null;
+  var lastSayAt = 0, musicErr = '', musicHeld = false, mediaMusic = false, mediaStyle = null, renderCache = {}, silentSrc = null;
   function renderMusic(style) {
     if (renderCache[style]) return renderCache[style];
     renderCache[style] = new Promise(function (resolve, reject) {
@@ -1385,7 +1394,16 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   }
   function duck(on) { if (mediaMusic) return; duckWA(on); }
   function mediaMusicPause() { if (mediaMusic && silentEl) silentEl.pause(); }
-  function mediaMusicResume() { if (mediaMusic && silentEl) { var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); } }
+  function mediaMusicResume() {
+    if (!(mediaMusic && silentEl)) return;
+    var p = silentEl.play();
+    if (p && p.catch) p.catch(function (e) {
+      musicErr = (e && e.name) || "Fehler"; // sichtbar in der Statuszeile; ein zweiter Versuch nach 0,5 s
+      setTimeout(function () {
+        if (mediaMusic && !musicHeld && running && pausedAt === null && silentEl.paused) { var q = silentEl.play(); if (q && q.catch) q.catch(function (e2) { musicErr = (e2 && e2.name) || "Fehler"; }); }
+      }, 500);
+    });
+  }
 
 
   /* Kleine Statuszeile (nur bei Musik aus der App), damit man am Handy sieht, was der Ton gerade macht */
@@ -1393,9 +1411,14 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   dbgEl.style.cssText = "font-size:11px;opacity:.55;text-align:center;margin-top:6px;min-height:14px";
   setTimeout(function () { var host = el.now && el.now.parentNode; if (host) host.appendChild(dbgEl); }, 0);
   setInterval(function () {
+    if (running && pausedAt === null && hasSpeech && !speechSynthesis.speaking && !speechSynthesis.pending && performance.now() - lastSayAt > 2500) {
+      if (musicHeld) { musicHeld = false; mediaMusicResume(); }
+      if (podHeld) podRelease();
+    }
+    if (running && pausedAt === null && mediaMusic && !musicHeld && silentEl && silentEl.paused) mediaMusicResume();
     if (!running || !(isSynth())) { dbgEl.textContent = ""; return; }
-    var s = "v4 · ";
-    if (mediaMusic && silentEl) s += "Musik-Datei " + (silentEl.paused ? (musicHeld ? "pausiert (Ansage)" : "PAUSIERT") : "läuft " + Math.floor(silentEl.currentTime) + " s") + (silentEl.muted ? " · stumm" : "");
+    var s = "v5 · ";
+    if (mediaMusic && silentEl) s += "Musik-Datei " + (silentEl.paused ? (musicHeld ? "pausiert (Ansage)" : "PAUSIERT") : "läuft " + Math.floor(silentEl.currentTime) + " s") + (silentEl.muted ? " · stumm" : "") + (musicErr ? " · Fehler: " + musicErr : "");
     else s += "Web-Audio " + (actx ? actx.state : "-");
     dbgEl.textContent = s;
   }, 1000);
@@ -1674,7 +1697,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     if (pausedAt === null) {
       pausedAt = performance.now();
       pauseBtn.textContent = "Weiter";
-      cancelSpeech(true); podHeld = false;
+      cancelSpeech(true); podHeld = false; podEl.muted = soundMuted;
       podPause();
       if (actx) actx.suspend();
       mediaMusicPause();
