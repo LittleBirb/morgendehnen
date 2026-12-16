@@ -698,7 +698,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     u.onstart = function () { if (my === sayToken) duck(true); };
     u.onend = done;
     u.onerror = done;
-    if (pauseAudio) { podHeld = true; podHold(); setTimeout(done, 30000); }
+    if (pauseAudio) { podHeld = true; podHold(); setTimeout(done, Math.min(30000, 3500 + text.length * 90)); }
     if (mediaMusic) { musicHeld = true; mediaMusicPause(); setTimeout(done, 30000); } // wie beim Podcast: Musik waehrend der Ansage anhalten
     speechSynthesis.speak(u);
   }
@@ -719,7 +719,8 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     if (!(podActive && running && !podIsLive)) return;
     // iOS meldet "ended" teils schon nach 0 s (z. B. bei Unterbrechung durch die Sprachausgabe): dann neu starten statt Lo-Fi.
     var d = podEl.duration, t = podEl.currentTime;
-    if (isFinite(d) && d > 30 && t < d - 5 && podEarly < 3) { podEarly++; podPlay(); return; }
+    var real = isFinite(d) && d > 30 && t >= d - 5;
+    if (!real && podEarly < 3) { podEarly++; if (!(d > 0)) podEl.load(); podKick(); return; }
     fallbackToLofi("Die Folge ist zu Ende – es läuft Lo-Fi. (" + Math.floor(t) + " von " + (isFinite(d) ? Math.floor(d) : "?") + " s)");
   });
   function podPlay() {
@@ -737,12 +738,13 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   }
   // Bei Ansagen den Podcast nur stummschalten (iOS: volume ist nicht regelbar, muted schon). So bleibt er geladen und
   // laeuft weiter, und es ist kein play() ohne Tipp-Geste noetig, das iOS gern ablehnt.
+  function podKick() { var p = podEl.play(); if (p && p.catch) p.catch(function () {}); }
   function podHold() { if (podActive) podEl.muted = true; }
   function podRelease() {
     podHeld = false;
     if (!podActive) return;
     podEl.muted = soundMuted;
-    if (podEl.paused && (running || afterglow) && pausedAt === null && !podEl.ended) podPlay();
+    if (podEl.paused && (running || afterglow) && pausedAt === null && !podEl.ended) podKick();
   }
   function podStop() {
     podActive = false; podHeld = false;
@@ -1103,10 +1105,11 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
       if (podHeld) podRelease();
     }
     if (running && pausedAt === null && mediaMusic && !musicHeld && silentEl && silentEl.paused) mediaMusicResume();
+    if (running && pausedAt === null && podActive && !podHeld && podEl.paused && !podEl.ended) podKick();
     if (!running || !(mood === "lofi" || podActive)) { dbgEl.textContent = ""; return; }
-    var s = "v6 · ";
+    var s = "v7 · ";
     if (mediaMusic && silentEl) s += "Musik-Datei " + (silentEl.paused ? (musicHeld ? "pausiert (Ansage)" : "PAUSIERT") : "läuft " + Math.floor(silentEl.currentTime) + " s") + (silentEl.muted ? " · stumm" : "") + (musicErr ? " · Fehler: " + musicErr : "");
-    else if (podActive) s += "Podcast " + (podEl.paused ? "PAUSIERT" : "läuft " + Math.floor(podEl.currentTime) + " s") + " von " + (isFinite(podEl.duration) ? Math.floor(podEl.duration) : "?") + (podEl.muted ? " · stumm" : "") + (podEl.error ? " · Fehler " + podEl.error.code : "") + (podEarly ? " · Neustart " + podEarly : "");
+    else if (podActive) s += "Podcast " + (podEl.paused ? "PAUSIERT" : "läuft " + Math.floor(podEl.currentTime) + " s") + " von " + (isFinite(podEl.duration) ? Math.floor(podEl.duration) : "?") + (podEl.muted ? " · stumm" : "") + " · rs" + podEl.readyState + (podEl.error ? " · Fehler " + podEl.error.code : "") + (podEarly ? " · Neustart " + podEarly : "");
     else s += "Web-Audio " + (actx ? actx.state : "-");
     dbgEl.textContent = s;
   }, 1000);
