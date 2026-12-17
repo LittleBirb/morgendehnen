@@ -1,29 +1,29 @@
 {
-  "updated": "2026-12-16T16:14:49.568Z",
+  "updated": "2026-12-17T11:12:07.152Z",
   "channels": {
     "news": [
       {
-        "title": "AfD: Gesichert rechtsextrem? 682 Seiten weitere Belege",
+        "title": "SPD mit Heil und Schwesig. Zurück? Oder in die Zukunft?",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/538234b8-1145-4db7-9687-ed50bc74c134/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=538234b8-1145-4db7-9687-ed50bc74c134&feed=Xtqjn37O",
-        "duration": 761,
-        "published": "2026-12-16T04:55:00.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/11f25332-3b45-403f-8b35-dd9ab19a2f19/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=11f25332-3b45-403f-8b35-dd9ab19a2f19&feed=Xtqjn37O",
+        "duration": 791,
+        "published": "2026-12-17T04:55:00.000Z"
       },
       {
-        "title": "Arztbesuche bald teurer? / Das plant die AfD in Sachsen-Anhalt / Digitaler Führerschein startet",
+        "title": "Neues Duo für SPD-Spitze / Olympia-Aus für Reiten und Hockey? / So gesund ist Sauna wirklich",
         "show": "15 Minuten",
-        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/16/25b7b90b-4fa3-49da-82d9-04d04f1ffc6d/25b7b90b-4fa3-49da-82d9-04d04f1ffc6d_MP3-128.mp3",
-        "duration": 894,
-        "published": "2026-12-16T05:00:47.000Z"
+        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/17/8aec8da5-9b9d-43f5-a42d-0edb2c49c799/8aec8da5-9b9d-43f5-a42d-0edb2c49c799_MP3-128.mp3",
+        "duration": 877,
+        "published": "2026-12-17T04:46:15.000Z"
       }
     ],
     "meditation": [
       {
-        "title": "Body Scan",
+        "title": "Mindfulness Meditation",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20281546-body-scan.mp3",
-        "duration": 691,
-        "published": "2026-12-16T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20281547-mindfulness-meditation.mp3",
+        "duration": 582,
+        "published": "2026-12-17T10:00:00.000Z"
       }
     ],
     "welt": [
@@ -35,11 +35,11 @@
         "published": "2026-12-16T14:00:31.000Z"
       },
       {
-        "title": "BFFs (Beth Friends Forever): The Moth Podcast",
+        "title": "Wisdom of the Ages: The Moth Radio Hour",
         "show": "The Moth",
-        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208720/8208720_2026-04-13-030620.192.mp3?rssID=6066",
-        "duration": 926,
-        "published": "2026-12-04T08:25:00.000Z",
+        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208731/8208731_2026-04-13-031331.192.mp3?rssID=6066",
+        "duration": 3010,
+        "published": "2026-12-01T08:25:00.000Z",
         "skipShort": true
       }
     ],
