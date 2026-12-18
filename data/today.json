@@ -1,38 +1,38 @@
 {
-  "updated": "2026-12-17T11:51:37.803Z",
+  "updated": "2026-12-18T10:44:53.069Z",
   "channels": {
     "news": [
       {
-        "title": "SPD mit Heil und Schwesig. Zurück? Oder in die Zukunft?",
+        "title": "Deutschlands Gasspeicher: Voll genug für den Winter?",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/11f25332-3b45-403f-8b35-dd9ab19a2f19/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=11f25332-3b45-403f-8b35-dd9ab19a2f19&feed=Xtqjn37O",
-        "duration": 791,
-        "published": "2026-12-17T04:55:00.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/85a4faf5-2375-4218-b178-2211c73280f0/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=85a4faf5-2375-4218-b178-2211c73280f0&feed=Xtqjn37O",
+        "duration": 770,
+        "published": "2026-12-18T04:55:00.000Z"
       },
       {
-        "title": "Neues Duo für SPD-Spitze / Olympia-Aus für Reiten und Hockey? / So gesund ist Sauna wirklich",
+        "title": "Milliardenstrafe gegen TikTok / Mehr Mieterschutz – was sich ändert / Kampf gegen Schrottimmobilien",
         "show": "15 Minuten",
-        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/17/8aec8da5-9b9d-43f5-a42d-0edb2c49c799/8aec8da5-9b9d-43f5-a42d-0edb2c49c799_MP3-128.mp3",
-        "duration": 877,
-        "published": "2026-12-17T04:46:15.000Z"
+        "audio": "https://sportschau-podcast.ard-mcdn.de/weltweit/nfsk/2026/12/18/24096268-5be2-415e-9b9a-943c93499c58/24096268-5be2-415e-9b9a-943c93499c58_MP3-128.mp3",
+        "duration": 858,
+        "published": "2026-12-18T04:52:24.000Z"
       }
     ],
     "meditation": [
       {
-        "title": "Mindfulness Meditation",
+        "title": "5-finger breathing",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20281547-mindfulness-meditation.mp3",
-        "duration": 582,
-        "published": "2026-12-17T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20281549-5-finger-breathing.mp3",
+        "duration": 610,
+        "published": "2026-12-18T10:00:00.000Z"
       }
     ],
     "welt": [
       {
-        "title": "Geschenke - Was sind wirklich gute?",
+        "title": "Aggression auf der Straße - Wird es immer schlimmer?",
         "show": "Quarks Daily",
-        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/16/f3e84efb-ccd7-4d45-a0f0-4088ff47e8a3/f3e84efb-ccd7-4d45-a0f0-4088ff47e8a3_MP3-128.mp3",
-        "duration": 1577,
-        "published": "2026-12-16T14:00:31.000Z"
+        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/17/fe1fb81b-be90-4bd4-a975-739ff452ce2f/fe1fb81b-be90-4bd4-a975-739ff452ce2f_MP3-128.mp3",
+        "duration": 1184,
+        "published": "2026-12-17T14:00:11.000Z"
       },
       {
         "title": "Wisdom of the Ages: The Moth Radio Hour",
