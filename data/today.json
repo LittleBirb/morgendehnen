@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-18T11:32:37.813Z",
+  "updated": "2026-12-19T10:15:28.452Z",
   "channels": {
     "news": [
       {
-        "title": "Deutschlands Gasspeicher: Voll genug für den Winter?",
+        "title": "AfD in Sachsen-Anhalt: Wann wird sparen politisch?",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/85a4faf5-2375-4218-b178-2211c73280f0/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=85a4faf5-2375-4218-b178-2211c73280f0&feed=Xtqjn37O",
-        "duration": 770,
-        "published": "2026-12-18T04:55:00.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/90473fb1-9dd6-4b56-a36a-ae47e4340bf7/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=90473fb1-9dd6-4b56-a36a-ae47e4340bf7&feed=Xtqjn37O",
+        "duration": 799,
+        "published": "2026-12-19T04:55:00.000Z"
       },
       {
         "title": "Milliardenstrafe gegen TikTok / Mehr Mieterschutz – was sich ändert / Kampf gegen Schrottimmobilien",
@@ -19,27 +19,27 @@
     ],
     "meditation": [
       {
-        "title": "5-finger breathing",
+        "title": "Guided meditation for nighttime sleep",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20281549-5-finger-breathing.mp3",
-        "duration": 610,
-        "published": "2026-12-18T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20296089-guided-meditation-for-nighttime-sleep.mp3",
+        "duration": 675,
+        "published": "2026-12-19T10:00:00.000Z"
       }
     ],
     "welt": [
       {
-        "title": "Aggression auf der Straße - Wird es immer schlimmer?",
+        "title": "Mama UND Papa? - Was brauchen Kinder?",
         "show": "Quarks Daily",
-        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/17/fe1fb81b-be90-4bd4-a975-739ff452ce2f/fe1fb81b-be90-4bd4-a975-739ff452ce2f_MP3-128.mp3",
-        "duration": 1184,
-        "published": "2026-12-17T14:00:11.000Z"
+        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/16/840d6be8-70ce-4ff1-be6f-9fa6e650a92e/840d6be8-70ce-4ff1-be6f-9fa6e650a92e_MP3-128.mp3",
+        "duration": 1622,
+        "published": "2026-12-18T14:00:30.000Z"
       },
       {
-        "title": "Wisdom of the Ages: The Moth Radio Hour",
+        "title": "Right Place, Right Time: The Moth Podcast",
         "show": "The Moth",
-        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208731/8208731_2026-04-13-031331.192.mp3?rssID=6066",
-        "duration": 3010,
-        "published": "2026-12-01T08:25:00.000Z",
+        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208737/8208737_2026-04-13-031737.192.mp3?rssID=6066",
+        "duration": 977,
+        "published": "2026-11-27T08:50:00.000Z",
         "skipShort": true
       }
     ],
