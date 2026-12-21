@@ -230,6 +230,7 @@ h1::after { content: " ✿"; -webkit-text-fill-color: var(--sun); color: var(--s
 .mood[data-mood="radio"] { background: linear-gradient(140deg, var(--sun), var(--peach)); }
 .mood[data-mood="meditation"] { background: linear-gradient(140deg, var(--mint), var(--lilac)); }
 .mood.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 0.7rem; min-height: 0; padding: 0.6rem 1rem; border-radius: 999px; background: var(--surface); border: 2px dashed var(--lilac); color: var(--ink); box-shadow: none; }
+.mood.wide[data-mood="lofi"] { background: linear-gradient(140deg, var(--peach), var(--lilac)); border: 0; color: var(--on-sun); box-shadow: var(--shadow); }
 .mood.wide .em { margin: 0; font-size: 1.3rem; }
 .mood.wide b { margin: 0; font-size: 1rem; }
 .affirm {
@@ -315,8 +316,8 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     <button class="mood" data-mood="meditation"><span class="em" aria-hidden="true">🧘</span><b>Meditation</b><small>geführt · englisch</small></button>
     <button class="mood" data-mood="welt"><span class="em" aria-hidden="true">🌏</span><b>Welt</b><small>Quarks Daily oder The Moth</small></button>
     <button class="mood" data-mood="radio"><span class="em" aria-hidden="true">📻</span><b>Radio</b><small>egoFM oder FluxLounge</small></button>
-    <button class="mood wide" data-mood="nichts"><span class="em" aria-hidden="true">🎵</span><b>Eigene Musik (z. B. Spotify)</b></button>
     <button class="mood wide" data-mood="lofi"><span class="em" aria-hidden="true">🎧</span><b>Nichts gewählt? Einfach Lo-Fi</b></button>
+    <button class="mood wide" data-mood="nichts"><span class="em" aria-hidden="true">🎵</span><b>Eigene Musik (z. B. Spotify)</b></button>
   </div>
 
   <div class="toggles">
