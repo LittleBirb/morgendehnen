@@ -315,6 +315,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     <button class="mood" data-mood="meditation"><span class="em" aria-hidden="true">🧘</span><b>Meditation</b><small>geführt · englisch</small></button>
     <button class="mood" data-mood="welt"><span class="em" aria-hidden="true">🌏</span><b>Welt</b><small>Quarks Daily oder The Moth</small></button>
     <button class="mood" data-mood="radio"><span class="em" aria-hidden="true">📻</span><b>Radio</b><small>egoFM oder FluxLounge</small></button>
+    <button class="mood wide" data-mood="nichts"><span class="em" aria-hidden="true">🎵</span><b>Eigene Musik (z. B. Spotify)</b></button>
     <button class="mood wide" data-mood="lofi"><span class="em" aria-hidden="true">🎧</span><b>Nichts gewählt? Einfach Lo-Fi</b></button>
   </div>
 
@@ -772,7 +773,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     return shortRound ? list.filter(function (e) { return !e.skipShort; }) : list;
   }
   function renderMoods() {
-    document.querySelectorAll(".mood").forEach(function (b) { b.classList.toggle("last", b.dataset.mood === lastMood); });
+  document.querySelectorAll(".mood").forEach(function (b) { b.classList.toggle("last", b.dataset.mood === lastMood); });
   }
   var PAGES_URL = "https://littlebirb.github.io/morgendehnen/data/today.json";
   function getJson(url) {
@@ -868,7 +869,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     try {
       if (!running || pausedAt !== null) return;
       if (actx && actx.state !== "running") actx.resume();
-      if (silentEl && silentEl.paused) { var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); }
+      if (silentEl && silentEl.paused && mood !== "nichts") { var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); }
       if (mediaMusic && musicEl && musicEl.paused && !musicHeld) { var q = musicEl.play(); if (q && q.catch) q.catch(function () {}); }
     } catch (e) {}
   }
@@ -883,7 +884,6 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     if (actx) return;
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
-    try { if (navigator.audioSession) navigator.audioSession.type = (location.search.match(/[?&]as=([\w-]+)/) || [0, /[?&]ambient/.test(location.search) ? "ambient" : "playback"])[1]; } catch (e) {}
     actx = new AC();
     var warm = actx.createBiquadFilter(); warm.type = "lowpass"; warm.frequency.value = 2000; warm.Q.value = 0.6;
     musicBus = actx.createGain(); musicBus.gain.value = 0;
@@ -1160,16 +1160,21 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     steps = buildSteps(short);
     holdCount = steps.filter(function (s) { return s.type === "hold"; }).length;
     // Alles Audio muss innerhalb dieser Tipp-Geste starten (iOS).
-    unlockIOSAudio();
+    // „Eigene Musik“: Die App legt sich nur dazu (Sitzung „ambient“, kein stilles Hintergrund-Audio), damit Spotify weiterläuft.
+    var own = chosen === "nichts";
+    try { if (navigator.audioSession) navigator.audioSession.type = own ? "ambient" : (location.search.match(/[?&]as=([\w-]+)/) || [0, "playback"])[1]; } catch (e) {}
+    if (!own) unlockIOSAudio();
     initAudio();
     if (actx && actx.state === "suspended") actx.resume();
     soundMuted = false; musicMuted = false; setMuteLabel();
     running = true; pausedAt = null; podHeld = false; afterglow = false;
     el.doneNow.hidden = el.stopAudio.hidden = true;
     setNotice(""); el.now.textContent = "";
-    var eps = chosen === "lofi" ? [] : episodesFor(chosen);
+    var eps = (chosen === "lofi" || own) ? [] : episodesFor(chosen);
     var ep = eps.length ? eps[Math.floor(Math.random() * eps.length)] : null; // zufällige Quelle
-    if (chosen !== "lofi") {
+    if (own) {
+      el.now.textContent = "🎧 Deine eigene Musik läuft weiter";
+    } else if (chosen !== "lofi") {
       if (ep) {
         startPod(ep, chosen === "radio");
         el.now.textContent = chosen === "radio" ? "📻 " + (ep.title || "Radio") : "▶ " + (ep.show || "") + " · " + ep.title;
@@ -1281,8 +1286,27 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     show(home);
   }
 
+  // Hinweis (Lo-Fi): Mit Stummschalter auf „stumm“ sind Ansagen und Gong stumm (Safari kann das nicht umgehen).
+  var hintEl = null;
+  function silentHint(go) {
+    if (!hintEl) {
+      hintEl = document.createElement("div"); hintEl.className = "sheet"; hintEl.hidden = true;
+      hintEl.setAttribute("role", "dialog"); hintEl.setAttribute("aria-modal", "true");
+      hintEl.innerHTML = '<div class="sheet-card"><h2 class="info-title">Kurz prüfen: Stummschalter</h2>' +
+        '<p class="info-setup">Damit du die Ansagen hörst, muss der Schalter an der linken Seite deines iPhones auf <b>laut</b> stehen (kein oranger Streifen). Bei „stumm“ bleiben Ansagen und Gong still, nur die Musik läuft.</p>' +
+        '<button class="go primary" type="button" id="hintOk">OK, der Schalter steht auf laut</button>' +
+        '<button class="ghost" type="button" id="hintNo">Abbrechen</button></div>';
+      document.body.appendChild(hintEl);
+    }
+    hintEl.hidden = false;
+    hintEl.querySelector("#hintOk").onclick = function () { hintEl.hidden = true; go(); };
+    hintEl.querySelector("#hintNo").onclick = function () { hintEl.hidden = true; };
+  }
   document.querySelectorAll(".mood").forEach(function (b) {
-    b.addEventListener("click", function () { start(shortRound, b.dataset.mood); });
+    b.addEventListener("click", function () {
+      var m = b.dataset.mood;
+      if (m === "lofi") silentHint(function () { start(shortRound, m); }); else start(shortRound, m);
+    });
   });
   // „i“-Fenster: Beschreibung und Skizze der aktuellen Übung (Timer und Ton laufen weiter)
   var infoEl = document.getElementById("info");
@@ -1371,7 +1395,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     }
     function ss() { try { return (speechSynthesis.speaking ? "S" : "-") + (speechSynthesis.pending ? "p" : "-") + (speechSynthesis.paused ? "z" : "-"); } catch (e) { return "?"; } }
     function ms(e) { return (e.paused ? "P" : "L") + (e.muted ? "m" : "-") + " t" + Math.round(e.currentTime * 10) / 10 + " rs" + e.readyState + " ns" + e.networkState + (e.error ? " ERR" + e.error.code : ""); }
-    log("v10 · Debug an · " + navigator.userAgent.replace(/.*OS ([\d_]+).*/, "iOS $1") + " · Stimmen: " + (speechSynthesis.getVoices ? speechSynthesis.getVoices().length : "?"));
+    log("v11 · Debug an · " + navigator.userAgent.replace(/.*OS ([\d_]+).*/, "iOS $1") + " · Stimmen: " + (speechSynthesis.getVoices ? speechSynthesis.getVoices().length : "?"));
     window.addEventListener("error", function (e) { log("FEHLER " + e.message); });
     window.addEventListener("unhandledrejection", function (e) { log("ABLEHNUNG " + (e.reason && (e.reason.name || e.reason))); });
     document.addEventListener("visibilitychange", function () { log("Seite " + document.visibilityState); });
