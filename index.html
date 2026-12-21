@@ -681,12 +681,13 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   }
   // pauseAudio: Podcast/Radio während der Ansage anhalten (iOS kann nicht ducken).
   function say(text, pauseAudio) {
+    var wasBusy = hasSpeech && (speechSynthesis.speaking || speechSynthesis.pending);
     cancelSpeech(pauseAudio);
     if (!voiceOn || !hasSpeech) { if (podHeld) { podHeld = false; podResume(); } return; }
     var my = sayToken, finished = false;
     function done() {
       if (finished || my !== sayToken) return;
-      finished = true; duck(false);
+      finished = true; duck(false); rearmAudio();
       if (podHeld) { podHeld = false; podResume(); }
     }
     var u = new SpeechSynthesisUtterance(text);
@@ -697,7 +698,8 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     u.onend = done;
     u.onerror = done;
     if (pauseAudio) { podHeld = true; podPause(); setTimeout(done, 30000); }
-    speechSynthesis.speak(u);
+    if (wasBusy) setTimeout(function () { if (my === sayToken && !finished) speechSynthesis.speak(u); }, 150);
+    else speechSynthesis.speak(u);
   }
 
   /* ---------- Podcast / Radio ---------- */
@@ -857,6 +859,18 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     } catch (e) {}
   }
   function releaseIOSAudio() { try { if (silentEl) silentEl.pause(); } catch (e) {} }
+  // iOS unterbricht stilles Audio und Web-Audio, sobald die Sprachausgabe hoerbar wird, und startet sie danach nicht wieder.
+  // Gemessen auf dem iPhone (Protokoll): Kontext "interrupted", stilles Element pausiert, bis die Seite verlassen wird.
+  function rearmAudio() {
+    try {
+      if (!running || pausedAt !== null) return;
+      if (actx && actx.state !== "running") actx.resume();
+      if (silentEl && silentEl.paused) { var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); }
+    } catch (e) {}
+  }
+  setInterval(function () {
+    if (running && pausedAt === null && hasSpeech && !speechSynthesis.speaking && !speechSynthesis.pending) rearmAudio();
+  }, 1500);
 
   function initAudio() {
     if (actx) return;
