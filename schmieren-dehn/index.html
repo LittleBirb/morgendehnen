@@ -1312,7 +1312,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
       var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
       if (!OAC) { reject(); return; }
       var well = style === "wellness";
-      var sr = 22050, lead = 0.1, loopLen = well ? 16 * 4 * WELL_BEAT : 128 * SIX, tail = well ? 6 : 2.5;
+      var sr = well ? 16000 : 22050, lead = 0.1, loopLen = well ? 8 * 4 * WELL_BEAT : 128 * SIX, tail = well ? 6 : 2.5; // Wellness: kuerzer und leichter, damit die Berechnung die Sprache nicht ausbremst
       var off = new OAC(1, Math.ceil((lead + loopLen + tail) * sr), sr);
       var sv = { a: actx, b: musicBus, n: noiseBuf, c: crackleSrc, st: step16, ci: chordIdx, fx: wellFx, wb: wellBar, wn: wellNextBar };
       function restore() { actx = sv.a; musicBus = sv.b; noiseBuf = sv.n; crackleSrc = sv.c; step16 = sv.st; chordIdx = sv.ci; wellFx = sv.fx; wellBar = sv.wb; wellNextBar = sv.wn; }
@@ -1326,7 +1326,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
         for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
         if (well) {
           wellFx = null; wellFxOn();
-          for (var b = 0; b < 16; b++) wellBarPlay(lead + b * 4 * WELL_BEAT, b);
+          for (var b = 0; b < 8; b++) wellBarPlay(lead + b * 4 * WELL_BEAT, b);
         } else {
           crackleSrc = null; startCrackle();
           for (var k = 0; k < 128; k++) { chordIdx = Math.floor(k / 16) % CHORDS.length; scheduleStep(k % 16, lead + k * SIX); }
@@ -1728,7 +1728,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     }
     function ss() { try { return (speechSynthesis.speaking ? "S" : "-") + (speechSynthesis.pending ? "p" : "-") + (speechSynthesis.paused ? "z" : "-"); } catch (e) { return "?"; } }
     function ms(e) { return (e.paused ? "P" : "L") + (e.muted ? "m" : "-") + " t" + Math.round(e.currentTime * 10) / 10 + " rs" + e.readyState + " ns" + e.networkState + (e.error ? " ERR" + e.error.code : ""); }
-    log("S1 Schmieren · Debug an · " + navigator.userAgent.replace(/.*OS ([\d_]+).*/, "iOS $1") + " · Stimmen: " + (speechSynthesis.getVoices ? speechSynthesis.getVoices().length : "?"));
+    log("S2 Schmieren · Debug an · " + navigator.userAgent.replace(/.*OS ([\d_]+).*/, "iOS $1") + " · Stimmen: " + (speechSynthesis.getVoices ? speechSynthesis.getVoices().length : "?"));
     window.addEventListener("error", function (e) { log("FEHLER " + e.message); });
     window.addEventListener("unhandledrejection", function (e) { log("ABLEHNUNG " + (e.reason && (e.reason.name || e.reason))); });
     document.addEventListener("visibilitychange", function () { log("Seite " + document.visibilityState); });
@@ -1766,7 +1766,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   })();
 
   // Wellness-Musik schon auf der Startseite berechnen, damit beim Start nichts rechnet, waehrend die erste Ansage beginnt.
-  setTimeout(function () { try { renderMusic("wellness").catch(function () {}); } catch (e) {} }, 1500);
+  setTimeout(function () { try { renderMusic("wellness").catch(function () {}); } catch (e) {} }, 400);
 
   renderMoods();
   loadToday();
