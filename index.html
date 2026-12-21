@@ -1294,7 +1294,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
       hintEl = document.createElement("div"); hintEl.className = "sheet"; hintEl.hidden = true;
       hintEl.setAttribute("role", "dialog"); hintEl.setAttribute("aria-modal", "true");
       hintEl.innerHTML = '<div class="sheet-card"><h2 class="info-title">Kurz prüfen: Stummschalter</h2>' +
-        '<p class="info-setup">Damit du die Ansagen hörst, muss der Schalter an der linken Seite deines iPhones auf <b>laut</b> stehen (kein oranger Streifen). Bei „stumm“ bleiben Ansagen und Gong still, nur die Musik läuft.</p>' +
+        '<p class="info-setup">Damit du die Ansagen hörst, muss der Schalter an der linken Seite deines iPhones auf <b>laut</b> stehen (kein oranger Streifen). Bei „stumm“ bleiben Ansagen und Gong still.</p>' +
         '<button class="go primary" type="button" id="hintOk">OK, der Schalter steht auf laut</button>' +
         '<button class="ghost" type="button" id="hintNo">Abbrechen</button></div>';
       document.body.appendChild(hintEl);
@@ -1306,7 +1306,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   document.querySelectorAll(".mood").forEach(function (b) {
     b.addEventListener("click", function () {
       var m = b.dataset.mood;
-      if (m === "lofi") silentHint(function () { start(shortRound, m); }); else start(shortRound, m);
+      if (m === "lofi" || m === "nichts") silentHint(function () { start(shortRound, m); }); else start(shortRound, m);
     });
   });
   // „i“-Fenster: Beschreibung und Skizze der aktuellen Übung (Timer und Ton laufen weiter)
