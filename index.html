@@ -1132,7 +1132,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
       var sides = ex.once ? [""] : SIDES;
       sides.forEach(function (side, si) {
         n++;
-        out.push({ type: "prep", dur: ei === 0 && si === 0 ? (mood === "lofi" ? 19 : 10) : si === 0 ? 8 : 4, ex: ex, side: side, n: n, first: si === 0, isStart: ei === 0 && si === 0 });
+        out.push({ type: "prep", dur: ei === 0 && si === 0 ? (mood === "lofi" ? 11 : 10) : si === 0 ? 8 : 4, ex: ex, side: side, n: n, first: si === 0, isStart: ei === 0 && si === 0 });
         out.push({ type: "hold", dur: hold, ex: ex, side: side, n: n, last: si === sides.length - 1 });
       });
     });
@@ -1204,7 +1204,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
       var pod = mood !== "lofi"; // Podcast/Radio: Ansage nur bei neuer Übung, sonst Gong
       // Mit Podcast/Radio nur der Name der Übung (Erklärung steht hinter dem „i“), bei Lo-Fi die ganze Erklärung.
       if (s.isStart && pod) say(s.ex.name + sideSpoken(s), true);
-      else if (s.isStart) say("Guten Morgen. Los geht's mit: " + s.ex.name + sideSpoken(s) + ". " + s.ex.setup);
+      else if (s.isStart) say("Guten Morgen. Los geht's mit: " + s.ex.name + sideSpoken(s) + ".");
       else if (s.first && pod) {
         // Gong zum Pausenbeginn, danach (nach dem Ausklang) der Name der Übung
         cancelSpeech(); gong();
@@ -1395,7 +1395,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     }
     function ss() { try { return (speechSynthesis.speaking ? "S" : "-") + (speechSynthesis.pending ? "p" : "-") + (speechSynthesis.paused ? "z" : "-"); } catch (e) { return "?"; } }
     function ms(e) { return (e.paused ? "P" : "L") + (e.muted ? "m" : "-") + " t" + Math.round(e.currentTime * 10) / 10 + " rs" + e.readyState + " ns" + e.networkState + (e.error ? " ERR" + e.error.code : ""); }
-    log("v11 · Debug an · " + navigator.userAgent.replace(/.*OS ([\d_]+).*/, "iOS $1") + " · Stimmen: " + (speechSynthesis.getVoices ? speechSynthesis.getVoices().length : "?"));
+    log("v12 · Debug an · " + navigator.userAgent.replace(/.*OS ([\d_]+).*/, "iOS $1") + " · Stimmen: " + (speechSynthesis.getVoices ? speechSynthesis.getVoices().length : "?"));
     window.addEventListener("error", function (e) { log("FEHLER " + e.message); });
     window.addEventListener("unhandledrejection", function (e) { log("ABLEHNUNG " + (e.reason && (e.reason.name || e.reason))); });
     document.addEventListener("visibilitychange", function () { log("Seite " + document.visibilityState); });
