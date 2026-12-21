@@ -899,10 +899,10 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   document.getElementById("voiceSel").addEventListener("change", function (e) {
     deVoice = deVoices.filter(function (v) { return v.name === e.target.value; })[0] || deVoice;
     try { localStorage.setItem(VOICE_KEY, e.target.value); } catch (er) {}
-    say("Los geht’s: Hüftbeuger, rechte Seite. Das Knie bleibt über dem Fuß.", false);
+    say("Los geht’s: Hüftbeuger, rechte Seite. Das Knie bleibt über dem Fuß.", false, true);
   });
   document.getElementById("voiceTest").addEventListener("click", function () {
-    say("Los geht’s: Hüftbeuger, rechte Seite. Das Knie bleibt über dem Fuß.", false);
+    say("Los geht’s: Hüftbeuger, rechte Seite. Das Knie bleibt über dem Fuß.", false, true);
   });
   var lastSayAt = 0;
   var hasSpeech = "speechSynthesis" in window, sayToken = 0, podHeld = false;
@@ -915,8 +915,8 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     if (musicHeld && !keepHeld) musicRelease();
   }
   // pauseAudio: Podcast/Radio während der Ansage anhalten (iOS kann nicht ducken).
-  function say(text, pauseAudio) {
-    if (mood === "nichts") return; // Eigene Musik: keine Sprache, iOS pausiert sonst Spotify
+  function say(text, pauseAudio, force) {
+    if (mood === "nichts" && !force) return; // Eigene Musik: keine Sprache, iOS pausiert sonst Spotify
     var wasBusy = hasSpeech && (speechSynthesis.speaking || speechSynthesis.pending);
     cancelSpeech(pauseAudio || mediaMusic);
     if (!voiceOn || !hasSpeech) { if (podHeld) { podHeld = false; podResume(); } return; }
