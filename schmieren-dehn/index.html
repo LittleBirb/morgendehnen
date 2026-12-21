@@ -1706,6 +1706,65 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     musicBus.gain.setTargetAtTime(musicTarget(), actx.currentTime, 0.3);
   });
 
+  /* ---------- Debug-Protokoll (nur mit ?debug in der Adresse): zeigt, was iOS bei Ton/Sprache meldet ---------- */
+  if (/[?&]debug/.test(location.search)) (function () {
+    var t0 = performance.now(), lines = [];
+    var box = document.createElement("div");
+    box.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(20,10,30,.88);color:#cfc;font:10px/1.35 monospace;padding:4px 6px;max-height:42vh;display:flex;flex-direction:column";
+    var bar = document.createElement("div"); bar.style.cssText = "display:flex;gap:6px;margin-bottom:3px";
+    var pre = document.createElement("div"); pre.style.cssText = "overflow:auto;white-space:pre-wrap;word-break:break-all;flex:1";
+    function btn(label, fn) { var b = document.createElement("button"); b.textContent = label; b.style.cssText = "font:11px sans-serif;padding:2px 8px"; b.addEventListener("click", fn); bar.appendChild(b); }
+    btn("Kopieren", function () {
+      var txt = lines.join("\n");
+      try { navigator.clipboard.writeText(txt).then(function () { log("(kopiert)"); }, function () { alert("Kopieren nicht erlaubt – bitte Screenshot machen"); }); } catch (e) { alert("Kopieren nicht möglich – bitte Screenshot machen"); }
+    });
+    btn("Leeren", function () { lines = []; pre.textContent = ""; });
+    btn("Klein/Groß", function () { box.style.maxHeight = box.style.maxHeight === "42vh" ? "14vh" : "42vh"; });
+    box.appendChild(bar); box.appendChild(pre); document.body.appendChild(box);
+    function log(m) {
+      var s = ((performance.now() - t0) / 1000).toFixed(1);
+      lines.push(s + " " + m); if (lines.length > 300) lines.shift();
+      pre.textContent = lines.slice(-60).join("\n"); pre.scrollTop = pre.scrollHeight;
+    }
+    function ss() { try { return (speechSynthesis.speaking ? "S" : "-") + (speechSynthesis.pending ? "p" : "-") + (speechSynthesis.paused ? "z" : "-"); } catch (e) { return "?"; } }
+    function ms(e) { return (e.paused ? "P" : "L") + (e.muted ? "m" : "-") + " t" + Math.round(e.currentTime * 10) / 10 + " rs" + e.readyState + " ns" + e.networkState + (e.error ? " ERR" + e.error.code : ""); }
+    log("S1 Schmieren · Debug an · " + navigator.userAgent.replace(/.*OS ([\d_]+).*/, "iOS $1") + " · Stimmen: " + (speechSynthesis.getVoices ? speechSynthesis.getVoices().length : "?"));
+    window.addEventListener("error", function (e) { log("FEHLER " + e.message); });
+    window.addEventListener("unhandledrejection", function (e) { log("ABLEHNUNG " + (e.reason && (e.reason.name || e.reason))); });
+    document.addEventListener("visibilitychange", function () { log("Seite " + document.visibilityState); });
+    // Sprache
+    var oSpeak = speechSynthesis.speak.bind(speechSynthesis), oCancel = speechSynthesis.cancel.bind(speechSynthesis);
+    speechSynthesis.speak = function (u) {
+      var tx = (u.text || "").slice(0, 28);
+      log("speak(\"" + tx + "\") " + ss());
+      ["start", "end", "error", "pause", "resume"].forEach(function (n) { u.addEventListener(n, function (ev) { log("  Sprache " + n + (ev.error ? " " + ev.error : "") + " " + ss()); }); });
+      return oSpeak(u);
+    };
+    speechSynthesis.cancel = function () { log("cancel() " + ss()); return oCancel(); };
+    // Audio-Elemente (Podcast und stilles Element) und Wiedergabe-Ergebnisse
+    var oPlay = HTMLMediaElement.prototype.play, seen = [];
+    HTMLMediaElement.prototype.play = function () {
+      var e = this, tag = (typeof podEl !== "undefined" && e === podEl) ? "POD" : (typeof musicEl !== "undefined" && e === musicEl) ? "MUSIK" : "stumm";
+      if (seen.indexOf(e) < 0) {
+        seen.push(e);
+        ["play", "playing", "pause", "ended", "error", "waiting", "stalled", "emptied", "abort", "loadedmetadata", "canplay", "suspend"].forEach(function (n) { e.addEventListener(n, function () { log(tag + " " + n + " " + ms(e)); }); });
+      }
+      var p = oPlay.apply(this, arguments);
+      if (p && p.then) p.then(function () { log(tag + " play() ok"); }, function (er) { log(tag + " play() ABGELEHNT " + (er && er.name)); });
+      return p;
+    };
+    // Web Audio
+    var AC0 = window.AudioContext || window.webkitAudioContext;
+    if (AC0) window.AudioContext = function () { var c = new AC0(); log("AudioContext " + c.state); c.addEventListener("statechange", function () { log("AudioContext -> " + c.state); }); return c; };
+    try { if (navigator.audioSession) navigator.audioSession.addEventListener("statechange", function () { log("audioSession " + navigator.audioSession.state); }); } catch (e) {}
+    // Zustand alle 2 s
+    setInterval(function () {
+      if (!running) return;
+      var ph = document.querySelector(".js-phase"), nm = document.querySelector(".js-name"), cn = document.querySelector(".js-count");
+      log("· " + (ph ? ph.textContent : "") + " " + (nm ? nm.textContent : "") + " " + (cn ? cn.textContent : "") + "s | Sprache " + ss() + " | " + (podActive ? "Pod " + ms(podEl) : "kein Pod") + " | " + (silentEl ? "still " + ms(silentEl) : "") + (mediaMusic && musicEl ? " | MUSIK " + ms(musicEl) + (musicHeld ? " held" : "") : "") + " | ctx " + (actx ? actx.state : "-") + " | mood " + mood + " | as:" + (navigator.audioSession ? navigator.audioSession.type : "-") + (podHeld ? " | podHeld" : ""));
+    }, 2000);
+  })();
+
   renderMoods();
   loadToday();
 })();
