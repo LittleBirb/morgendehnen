@@ -671,6 +671,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     pickVoice();
     speechSynthesis.onvoiceschanged = pickVoice;
   }
+  var lastSayAt = 0;
   var hasSpeech = "speechSynthesis" in window, sayToken = 0, podHeld = false;
   // Bricht laufende Ansage ab; setzt den Podcast fort, falls er für die Ansage pausiert war.
   function cancelSpeech(keepHeld) {
@@ -678,16 +679,17 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     if (hasSpeech) speechSynthesis.cancel();
     duck(false);
     if (podHeld && !keepHeld) { podHeld = false; podResume(); }
+    if (musicHeld && !keepHeld) musicRelease();
   }
   // pauseAudio: Podcast/Radio während der Ansage anhalten (iOS kann nicht ducken).
   function say(text, pauseAudio) {
     var wasBusy = hasSpeech && (speechSynthesis.speaking || speechSynthesis.pending);
-    cancelSpeech(pauseAudio);
+    cancelSpeech(pauseAudio || mediaMusic);
     if (!voiceOn || !hasSpeech) { if (podHeld) { podHeld = false; podResume(); } return; }
     var my = sayToken, finished = false;
     function done() {
       if (finished || my !== sayToken) return;
-      finished = true; duck(false); rearmAudio();
+      finished = true; duck(false); rearmAudio(); if (musicHeld) musicRelease();
       if (podHeld) { podHeld = false; podResume(); }
     }
     var u = new SpeechSynthesisUtterance(text);
@@ -698,6 +700,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     u.onend = done;
     u.onerror = done;
     if (pauseAudio) { podHeld = true; podPause(); setTimeout(done, 30000); }
+    lastSayAt = performance.now(); if (mediaMusic) musicHold();
     if (wasBusy) setTimeout(function () { if (my === sayToken && !finished) speechSynthesis.speak(u); }, 150);
     else speechSynthesis.speak(u);
   }
@@ -866,10 +869,14 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
       if (!running || pausedAt !== null) return;
       if (actx && actx.state !== "running") actx.resume();
       if (silentEl && silentEl.paused) { var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); }
+      if (mediaMusic && musicEl && musicEl.paused && !musicHeld) { var q = musicEl.play(); if (q && q.catch) q.catch(function () {}); }
     } catch (e) {}
   }
   setInterval(function () {
-    if (running && pausedAt === null && hasSpeech && !speechSynthesis.speaking && !speechSynthesis.pending) rearmAudio();
+    if (running && pausedAt === null && hasSpeech && !speechSynthesis.speaking && !speechSynthesis.pending) {
+      if (musicHeld && performance.now() - lastSayAt > 2500) musicHeld = false; // Ende der Ansage wurde nie gemeldet
+      rearmAudio();
+    }
   }, 1500);
 
   function initAudio() {
@@ -1032,29 +1039,34 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     });
     return lofiPromise;
   }
-  function fallbackWA() { if (!mediaMusic) return; mediaMusic = false; schedTimer = null; startMusicWA(); }
+  var musicEl = null, musicHeld = false;
+  function fallbackWA() { if (!mediaMusic) return; mediaMusic = false; schedTimer = null; musicHeld = false; try { musicEl.pause(); } catch (e) {} startMusicWA(); }
   function startMusic() {
     if (schedTimer) return;
     if (!silentEl || !(window.OfflineAudioContext || window.webkitOfflineAudioContext)) { startMusicWA(); return; }
-    mediaMusic = true; schedTimer = -1;
+    mediaMusic = true; schedTimer = -1; musicHeld = false;
+    if (!silentSrc) silentSrc = silentEl.src;
+    if (!musicEl) { musicEl = new Audio(); musicEl.loop = true; musicEl.setAttribute("playsinline", ""); }
+    // In der Tipp-Geste mit der stillen Datei entsperren, danach gegen die Musik tauschen. Das stille Element laeuft weiter
+    // (haelt die Audio-Sitzung), die Musik pausiert bei Ansagen wie der Podcast.
+    musicEl.src = silentSrc; musicEl.muted = musicMuted;
+    var u = musicEl.play(); if (u && u.catch) u.catch(function () {});
     renderLofi().then(function (url) {
       if (!mediaMusic) return;
-      if (!silentSrc) silentSrc = silentEl.src;
-      silentEl.src = url; silentEl.loop = true; silentEl.muted = musicMuted;
-      var p = silentEl.play(); if (p && p.catch) p.catch(fallbackWA);
+      musicEl.src = url;
+      if (musicHeld) return; // Ansage laeuft: die Musik startet erst danach
+      var p = musicEl.play(); if (p && p.catch) p.catch(fallbackWA);
     }).catch(fallbackWA);
   }
   function stopMusic() {
-    if (mediaMusic) {
-      mediaMusic = false; schedTimer = null;
-      try { if (silentEl && silentSrc) { silentEl.src = silentSrc; silentEl.muted = false; var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
-      return;
-    }
+    if (mediaMusic) { mediaMusic = false; schedTimer = null; musicHeld = false; try { musicEl.pause(); } catch (e) {} return; }
     stopMusicWA();
   }
   function duck(on) { if (mediaMusic) return; duckWA(on); }
-  function mediaMusicPause() { if (mediaMusic && silentEl) silentEl.pause(); }
-  function mediaMusicResume() { if (mediaMusic && silentEl) { var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); } }
+  function mediaMusicPause() { if (mediaMusic && musicEl) musicEl.pause(); }
+  function mediaMusicResume() { if (mediaMusic && musicEl && !musicHeld) { var p = musicEl.play(); if (p && p.catch) p.catch(function () {}); } }
+  function musicHold() { if (mediaMusic && musicEl) { musicHeld = true; musicEl.pause(); } }
+  function musicRelease() { musicHeld = false; if (mediaMusic && musicEl && running && pausedAt === null) { var p = musicEl.play(); if (p && p.catch) p.catch(function () {}); } }
 
   /* ---------- Bildschirm wach halten ---------- */
   var wakeLock = null;
@@ -1330,7 +1342,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     soundMuted = !soundMuted; setMuteLabel();
     musicMuted = soundMuted;
     podEl.muted = soundMuted;
-    if (mediaMusic && silentEl) silentEl.muted = musicMuted;
+    if (mediaMusic && musicEl) musicEl.muted = musicMuted;
     if (!actx) return;
     if (mood === "lofi" && !schedTimer && !musicMuted) startMusic();
     musicBus.gain.setTargetAtTime(musicTarget(), actx.currentTime, 0.3);
@@ -1359,7 +1371,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     }
     function ss() { try { return (speechSynthesis.speaking ? "S" : "-") + (speechSynthesis.pending ? "p" : "-") + (speechSynthesis.paused ? "z" : "-"); } catch (e) { return "?"; } }
     function ms(e) { return (e.paused ? "P" : "L") + (e.muted ? "m" : "-") + " t" + Math.round(e.currentTime * 10) / 10 + " rs" + e.readyState + " ns" + e.networkState + (e.error ? " ERR" + e.error.code : ""); }
-    log("v8 · Debug an · " + navigator.userAgent.replace(/.*OS ([\d_]+).*/, "iOS $1") + " · Stimmen: " + (speechSynthesis.getVoices ? speechSynthesis.getVoices().length : "?"));
+    log("v9 · Debug an · " + navigator.userAgent.replace(/.*OS ([\d_]+).*/, "iOS $1") + " · Stimmen: " + (speechSynthesis.getVoices ? speechSynthesis.getVoices().length : "?"));
     window.addEventListener("error", function (e) { log("FEHLER " + e.message); });
     window.addEventListener("unhandledrejection", function (e) { log("ABLEHNUNG " + (e.reason && (e.reason.name || e.reason))); });
     document.addEventListener("visibilitychange", function () { log("Seite " + document.visibilityState); });
@@ -1375,7 +1387,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     // Audio-Elemente (Podcast und stilles Element) und Wiedergabe-Ergebnisse
     var oPlay = HTMLMediaElement.prototype.play, seen = [];
     HTMLMediaElement.prototype.play = function () {
-      var e = this, tag = (typeof podEl !== "undefined" && e === podEl) ? "POD" : "stumm";
+      var e = this, tag = (typeof podEl !== "undefined" && e === podEl) ? "POD" : (typeof musicEl !== "undefined" && e === musicEl) ? "MUSIK" : "stumm";
       if (seen.indexOf(e) < 0) {
         seen.push(e);
         ["play", "playing", "pause", "ended", "error", "waiting", "stalled", "emptied", "abort", "loadedmetadata", "canplay", "suspend"].forEach(function (n) { e.addEventListener(n, function () { log(tag + " " + n + " " + ms(e)); }); });
@@ -1392,7 +1404,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     setInterval(function () {
       if (!running) return;
       var ph = document.querySelector(".js-phase"), nm = document.querySelector(".js-name"), cn = document.querySelector(".js-count");
-      log("· " + (ph ? ph.textContent : "") + " " + (nm ? nm.textContent : "") + " " + (cn ? cn.textContent : "") + "s | Sprache " + ss() + " | " + (podActive ? "Pod " + ms(podEl) : "kein Pod") + " | " + (silentEl ? "still " + ms(silentEl) : "") + " | ctx " + (actx ? actx.state : "-") + " | mood " + mood + " | as:" + (navigator.audioSession ? navigator.audioSession.type : "-") + (podHeld ? " | podHeld" : ""));
+      log("· " + (ph ? ph.textContent : "") + " " + (nm ? nm.textContent : "") + " " + (cn ? cn.textContent : "") + "s | Sprache " + ss() + " | " + (podActive ? "Pod " + ms(podEl) : "kein Pod") + " | " + (silentEl ? "still " + ms(silentEl) : "") + (mediaMusic && musicEl ? " | MUSIK " + ms(musicEl) + (musicHeld ? " held" : "") : "") + " | ctx " + (actx ? actx.state : "-") + " | mood " + mood + " | as:" + (navigator.audioSession ? navigator.audioSession.type : "-") + (podHeld ? " | podHeld" : ""));
     }, 2000);
   })();
 
