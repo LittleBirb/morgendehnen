@@ -904,6 +904,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   document.getElementById("voiceTest").addEventListener("click", function () {
     say("Los geht’s: Hüftbeuger, rechte Seite. Das Knie bleibt über dem Fuß.", false);
   });
+  var lastSayAt = 0;
   var hasSpeech = "speechSynthesis" in window, sayToken = 0, podHeld = false;
   // Bricht laufende Ansage ab; setzt den Podcast fort, falls er für die Ansage pausiert war.
   function cancelSpeech(keepHeld) {
@@ -911,15 +912,17 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     if (hasSpeech) speechSynthesis.cancel();
     duck(false);
     if (podHeld && !keepHeld) { podHeld = false; podResume(); }
+    if (musicHeld && !keepHeld) musicRelease();
   }
   // pauseAudio: Podcast/Radio während der Ansage anhalten (iOS kann nicht ducken).
   function say(text, pauseAudio) {
-    cancelSpeech(pauseAudio);
+    var wasBusy = hasSpeech && (speechSynthesis.speaking || speechSynthesis.pending);
+    cancelSpeech(pauseAudio || mediaMusic);
     if (!voiceOn || !hasSpeech) { if (podHeld) { podHeld = false; podResume(); } return; }
     var my = sayToken, finished = false;
     function done() {
       if (finished || my !== sayToken) return;
-      finished = true; duck(false);
+      finished = true; duck(false); rearmAudio(); if (musicHeld) musicRelease();
       if (podHeld) { podHeld = false; podResume(); }
     }
     var u = new SpeechSynthesisUtterance(text);
@@ -930,7 +933,9 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     u.onend = done;
     u.onerror = done;
     if (pauseAudio) { podHeld = true; podPause(); setTimeout(done, 30000); }
-    speechSynthesis.speak(u);
+    lastSayAt = performance.now(); if (mediaMusic) musicHold();
+    if (wasBusy) setTimeout(function () { if (my === sayToken && !finished) speechSynthesis.speak(u); }, 150);
+    else speechSynthesis.speak(u);
   }
 
   /* ---------- Podcast / Radio ---------- */
@@ -1090,6 +1095,21 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     } catch (e) {}
   }
   function releaseIOSAudio() { try { if (silentEl) silentEl.pause(); } catch (e) {} }
+  // iOS unterbricht stilles Audio und Web-Audio, sobald die Sprachausgabe hoerbar wird, und startet sie danach nicht wieder.
+  function rearmAudio() {
+    try {
+      if (!running || pausedAt !== null) return;
+      if (actx && actx.state !== "running") actx.resume();
+      if (silentEl && silentEl.paused && mood !== "nichts") { var p = silentEl.play(); if (p && p.catch) p.catch(function () {}); }
+      if (mediaMusic && musicEl && musicEl.paused && !musicHeld) { var q = musicEl.play(); if (q && q.catch) q.catch(function () {}); }
+    } catch (e) {}
+  }
+  setInterval(function () {
+    if (running && pausedAt === null && hasSpeech && !speechSynthesis.speaking && !speechSynthesis.pending) {
+      if (musicHeld && performance.now() - lastSayAt > 2500) musicHeld = false; // Ende der Ansage wurde nie gemeldet
+      rearmAudio();
+    }
+  }, 1500);
 
   function initAudio() {
     if (actx) return;
@@ -1251,7 +1271,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     if (fx) setTimeout(function () { fx.nodes.forEach(function (n) { try { n.disconnect(); } catch (e) {} }); }, 3500);
   }
   function musicTarget() { return musicMuted ? 0 : MUSIC_VOL; }
-  function startMusic(style) {
+  function startMusicWA(style) {
     if (!actx || schedTimer) return;
     if (style === "wellness") {
       wellFxOn();
@@ -1265,7 +1285,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     musicBus.gain.cancelScheduledValues(actx.currentTime);
     musicBus.gain.setTargetAtTime(musicTarget(), actx.currentTime, 0.8);
   }
-  function stopMusic() {
+  function stopMusicWA() {
     if (!actx) return;
     musicBus.gain.cancelScheduledValues(actx.currentTime);
     musicBus.gain.setTargetAtTime(0, actx.currentTime, 0.6);
@@ -1277,10 +1297,92 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     }, 2500);
   }
   function isSynth() { return mood === "lofi" || mood === "wellness"; } // Musik kommt aus der App selbst
-  function duck(on) {
+  function duckWA(on) {
     if (!actx || !schedTimer) return;
     musicBus.gain.setTargetAtTime(on ? musicTarget() * 0.35 : musicTarget(), actx.currentTime, 0.15);
   }
+
+  /* Musik als Audiodatei: iOS kappt Web-Audio waehrend der Sprachausgabe. Deshalb wird die Musik einmal vorab berechnet
+     (OfflineAudioContext) und ueber ein eigenes Audio-Element abgespielt, das bei Ansagen pausiert (wie der Podcast). */
+  var mediaMusic = false, musicEl = null, musicHeld = false, silentSrc = null, musicStyle = "lofi", musicPromises = {};
+  function renderMusic(style) {
+    if (musicPromises[style]) return musicPromises[style];
+    musicPromises[style] = new Promise(function (resolve, reject) {
+      var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!OAC) { reject(); return; }
+      var well = style === "wellness";
+      var sr = 22050, lead = 0.1, loopLen = well ? 16 * 4 * WELL_BEAT : 128 * SIX, tail = well ? 6 : 2.5;
+      var off = new OAC(1, Math.ceil((lead + loopLen + tail) * sr), sr);
+      var sv = { a: actx, b: musicBus, n: noiseBuf, c: crackleSrc, st: step16, ci: chordIdx, fx: wellFx, wb: wellBar, wn: wellNextBar };
+      function restore() { actx = sv.a; musicBus = sv.b; noiseBuf = sv.n; crackleSrc = sv.c; step16 = sv.st; chordIdx = sv.ci; wellFx = sv.fx; wellBar = sv.wb; wellNextBar = sv.wn; }
+      try {
+        actx = off;
+        var warm = off.createBiquadFilter(); warm.type = "lowpass"; warm.frequency.value = 2000; warm.Q.value = 0.6;
+        musicBus = off.createGain(); musicBus.gain.value = MUSIC_VOL;
+        musicBus.connect(warm); warm.connect(off.destination);
+        noiseBuf = off.createBuffer(1, sr, sr);
+        var nd = noiseBuf.getChannelData(0);
+        for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+        if (well) {
+          wellFx = null; wellFxOn();
+          for (var b = 0; b < 16; b++) wellBarPlay(lead + b * 4 * WELL_BEAT, b);
+        } else {
+          crackleSrc = null; startCrackle();
+          for (var k = 0; k < 128; k++) { chordIdx = Math.floor(k / 16) % CHORDS.length; scheduleStep(k % 16, lead + k * SIX); }
+        }
+      } catch (e) { restore(); reject(e); return; }
+      restore();
+      function fin(buf) {
+        try {
+          var d = buf.getChannelData(0), o = Math.round(lead * sr), n = Math.round(loopLen * sr), t = Math.round(tail * sr);
+          var out = new Float32Array(n), peak = 0;
+          for (var i = 0; i < n; i++) out[i] = d[o + i] || 0;
+          for (var j = 0; j < t && j < n; j++) out[j] += d[o + n + j] || 0;
+          for (var m = 0; m < n; m++) { var a = Math.abs(out[m]); if (a > peak) peak = a; }
+          var sc = peak > 0.9 ? 0.9 / peak : 1;
+          var wav = new ArrayBuffer(44 + n * 2), v = new DataView(wav);
+          function str(p, s) { for (var q = 0; q < s.length; q++) v.setUint8(p + q, s.charCodeAt(q)); }
+          str(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); str(8, "WAVE"); str(12, "fmt ");
+          v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+          v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+          str(36, "data"); v.setUint32(40, n * 2, true);
+          for (var w = 0; w < n; w++) v.setInt16(44 + w * 2, Math.max(-1, Math.min(1, out[w] * sc)) * 32767, true);
+          resolve(URL.createObjectURL(new Blob([wav], { type: "audio/wav" })));
+        } catch (e2) { reject(e2); }
+      }
+      var pr = off.startRendering();
+      if (pr && pr.then) pr.then(fin, reject); else off.oncomplete = function (ev) { fin(ev.renderedBuffer); };
+    });
+    return musicPromises[style];
+  }
+  function fallbackWA() { if (!mediaMusic) return; mediaMusic = false; schedTimer = null; musicHeld = false; try { musicEl.pause(); } catch (e) {} startMusicWA(musicStyle); }
+  function startMusic(style) {
+    style = style || "lofi";
+    if (schedTimer) return;
+    if (!silentEl || !(window.OfflineAudioContext || window.webkitOfflineAudioContext)) { startMusicWA(style); return; }
+    musicStyle = style; mediaMusic = true; schedTimer = -1; musicHeld = false;
+    if (!silentSrc) silentSrc = silentEl.src;
+    if (!musicEl) { musicEl = new Audio(); musicEl.loop = true; musicEl.setAttribute("playsinline", ""); }
+    // In der Tipp-Geste mit der stillen Datei entsperren, danach gegen die Musik tauschen. Das stille Element laeuft weiter
+    // (haelt die Audio-Sitzung), die Musik pausiert bei Ansagen wie der Podcast.
+    musicEl.src = silentSrc; musicEl.muted = musicMuted;
+    var u = musicEl.play(); if (u && u.catch) u.catch(function () {});
+    renderMusic(style).then(function (url) {
+      if (!mediaMusic) return;
+      musicEl.src = url;
+      if (musicHeld) return; // Ansage laeuft: die Musik startet erst danach
+      var p = musicEl.play(); if (p && p.catch) p.catch(fallbackWA);
+    }).catch(fallbackWA);
+  }
+  function stopMusic() {
+    if (mediaMusic) { mediaMusic = false; schedTimer = null; musicHeld = false; try { musicEl.pause(); } catch (e) {} return; }
+    stopMusicWA();
+  }
+  function duck(on) { if (mediaMusic) return; duckWA(on); }
+  function mediaMusicPause() { if (mediaMusic && musicEl) musicEl.pause(); }
+  function mediaMusicResume() { if (mediaMusic && musicEl && !musicHeld) { var p = musicEl.play(); if (p && p.catch) p.catch(function () {}); } }
+  function musicHold() { if (mediaMusic && musicEl) { musicHeld = true; musicEl.pause(); } }
+  function musicRelease() { musicHeld = false; if (mediaMusic && musicEl && running && pausedAt === null) { var p = musicEl.play(); if (p && p.catch) p.catch(function () {}); } }
 
   /* ---------- Bildschirm wach halten ---------- */
   var wakeLock = null;
@@ -1356,7 +1458,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
       var sides = ex.once ? [""] : SIDES;
       sides.forEach(function (side, si) {
         n++;
-        out.push({ type: "prep", dur: ei === 0 && si === 0 ? (isSynth() ? 14 : 10) : si === 0 ? 8 : 4, ex: ex, side: side, n: n, first: si === 0, isStart: ei === 0 && si === 0 });
+        out.push({ type: "prep", dur: ei === 0 && si === 0 ? (isSynth() ? 19 : 10) : si === 0 ? 8 : 4, ex: ex, side: side, n: n, first: si === 0, isStart: ei === 0 && si === 0 });
         out.push({ type: "hold", dur: hold, ex: ex, side: side, n: n, last: si === sides.length - 1 });
       });
     });
@@ -1512,8 +1614,27 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     show(home);
   }
 
+  // Hinweis (Wellness): Mit Stummschalter auf „stumm“ sind Ansagen und Gong stumm (Safari kann das nicht umgehen).
+  var hintEl = null;
+  function silentHint(go) {
+    if (!hintEl) {
+      hintEl = document.createElement("div"); hintEl.className = "sheet"; hintEl.hidden = true;
+      hintEl.setAttribute("role", "dialog"); hintEl.setAttribute("aria-modal", "true");
+      hintEl.innerHTML = '<div class="sheet-card"><h2 class="info-title">Kurz prüfen: Stummschalter</h2>' +
+        '<p class="info-setup">Damit du die Ansagen hörst, muss der Schalter an der linken Seite deines iPhones auf <b>laut</b> stehen (kein oranger Streifen). Bei „stumm“ bleiben Ansagen und Gong still, nur die Musik läuft.</p>' +
+        '<button class="go primary" type="button" id="hintOk">OK, der Schalter steht auf laut</button>' +
+        '<button class="ghost" type="button" id="hintNo">Abbrechen</button></div>';
+      document.body.appendChild(hintEl);
+    }
+    hintEl.hidden = false;
+    hintEl.querySelector("#hintOk").onclick = function () { hintEl.hidden = true; go(); };
+    hintEl.querySelector("#hintNo").onclick = function () { hintEl.hidden = true; };
+  }
   document.querySelectorAll(".mood").forEach(function (b) {
-    b.addEventListener("click", function () { start(shortRound, b.dataset.mood); });
+    b.addEventListener("click", function () {
+      var m = b.dataset.mood;
+      if (m === "wellness") silentHint(function () { start(shortRound, m); }); else start(shortRound, m);
+    });
   });
   // „i“-Fenster: Beschreibung und Skizze der aktuellen Übung (Timer und Ton laufen weiter)
   var infoEl = document.getElementById("info");
@@ -1544,7 +1665,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   el.stopAudio.addEventListener("click", endAfterglow);
   document.getElementById("skip").addEventListener("click", function () {
     if (!running) return;
-    if (pausedAt !== null) { pausedTotal += performance.now() - pausedAt; pausedAt = null; pauseBtn.textContent = "Pause"; if (actx) actx.resume(); podResume(); }
+    if (pausedAt !== null) { pausedTotal += performance.now() - pausedAt; pausedAt = null; pauseBtn.textContent = "Pause"; if (actx) actx.resume(); podResume(); mediaMusicResume(); }
     if (idx + 1 < steps.length) startStep(idx + 1); else finish();
   });
   function togglePause() {
@@ -1559,13 +1680,14 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
       cancelSpeech(true); podHeld = false;
       podPause();
       if (actx) actx.suspend();
+      mediaMusicPause();
       unlockScreen();
     } else {
       pausedTotal += performance.now() - pausedAt;
       pausedAt = null;
       pauseBtn.textContent = "Pause";
       if (actx) actx.resume();
-      podResume();
+      podResume(); mediaMusicResume();
       lockScreen();
     }
   }
@@ -1574,6 +1696,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     soundMuted = !soundMuted; setMuteLabel();
     musicMuted = soundMuted;
     podEl.muted = soundMuted;
+    if (mediaMusic && musicEl) musicEl.muted = musicMuted;
     if (!actx) return;
     if (isSynth() && !schedTimer && !musicMuted) startMusic(mood);
     musicBus.gain.setTargetAtTime(musicTarget(), actx.currentTime, 0.3);
