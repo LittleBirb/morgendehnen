@@ -1459,7 +1459,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
       var sides = ex.once ? [""] : SIDES;
       sides.forEach(function (side, si) {
         n++;
-        out.push({ type: "prep", dur: ei === 0 && si === 0 ? (isSynth() ? 14 : 10) : si === 0 ? 8 : 4, ex: ex, side: side, n: n, first: si === 0, isStart: ei === 0 && si === 0 });
+        out.push({ type: "prep", dur: ei === 0 && si === 0 ? (isSynth() ? 17 : 10) : si === 0 ? 8 : 4, ex: ex, side: side, n: n, first: si === 0, isStart: ei === 0 && si === 0 });
         out.push({ type: "hold", dur: hold, ex: ex, side: side, n: n, last: si === sides.length - 1 });
       });
     });
@@ -1764,6 +1764,9 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
       log("· " + (ph ? ph.textContent : "") + " " + (nm ? nm.textContent : "") + " " + (cn ? cn.textContent : "") + "s | Sprache " + ss() + " | " + (podActive ? "Pod " + ms(podEl) : "kein Pod") + " | " + (silentEl ? "still " + ms(silentEl) : "") + (mediaMusic && musicEl ? " | MUSIK " + ms(musicEl) + (musicHeld ? " held" : "") : "") + " | ctx " + (actx ? actx.state : "-") + " | mood " + mood + " | as:" + (navigator.audioSession ? navigator.audioSession.type : "-") + (podHeld ? " | podHeld" : ""));
     }, 2000);
   })();
+
+  // Wellness-Musik schon auf der Startseite berechnen, damit beim Start nichts rechnet, waehrend die erste Ansage beginnt.
+  setTimeout(function () { try { renderMusic("wellness").catch(function () {}); } catch (e) {} }, 1500);
 
   renderMoods();
   loadToday();
