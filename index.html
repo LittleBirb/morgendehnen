@@ -883,7 +883,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     if (actx) return;
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
-    try { if (navigator.audioSession) navigator.audioSession.type = /[?&]ambient/.test(location.search) ? "ambient" : "playback"; } catch (e) {}
+    try { if (navigator.audioSession) navigator.audioSession.type = (location.search.match(/[?&]as=([\w-]+)/) || [0, /[?&]ambient/.test(location.search) ? "ambient" : "playback"])[1]; } catch (e) {}
     actx = new AC();
     var warm = actx.createBiquadFilter(); warm.type = "lowpass"; warm.frequency.value = 2000; warm.Q.value = 0.6;
     musicBus = actx.createGain(); musicBus.gain.value = 0;
@@ -1371,7 +1371,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
     }
     function ss() { try { return (speechSynthesis.speaking ? "S" : "-") + (speechSynthesis.pending ? "p" : "-") + (speechSynthesis.paused ? "z" : "-"); } catch (e) { return "?"; } }
     function ms(e) { return (e.paused ? "P" : "L") + (e.muted ? "m" : "-") + " t" + Math.round(e.currentTime * 10) / 10 + " rs" + e.readyState + " ns" + e.networkState + (e.error ? " ERR" + e.error.code : ""); }
-    log("v9 · Debug an · " + navigator.userAgent.replace(/.*OS ([\d_]+).*/, "iOS $1") + " · Stimmen: " + (speechSynthesis.getVoices ? speechSynthesis.getVoices().length : "?"));
+    log("v10 · Debug an · " + navigator.userAgent.replace(/.*OS ([\d_]+).*/, "iOS $1") + " · Stimmen: " + (speechSynthesis.getVoices ? speechSynthesis.getVoices().length : "?"));
     window.addEventListener("error", function (e) { log("FEHLER " + e.message); });
     window.addEventListener("unhandledrejection", function (e) { log("ABLEHNUNG " + (e.reason && (e.reason.name || e.reason))); });
     document.addEventListener("visibilitychange", function () { log("Seite " + document.visibilityState); });
