@@ -916,6 +916,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   }
   // pauseAudio: Podcast/Radio während der Ansage anhalten (iOS kann nicht ducken).
   function say(text, pauseAudio) {
+    if (mood === "nichts") return; // Eigene Musik: keine Sprache, iOS pausiert sonst Spotify
     var wasBusy = hasSpeech && (speechSynthesis.speaking || speechSynthesis.pending);
     cancelSpeech(pauseAudio || mediaMusic);
     if (!voiceOn || !hasSpeech) { if (podHeld) { podHeld = false; podResume(); } return; }
@@ -1531,7 +1532,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
       el.next.textContent = "";
       var pod = !isSynth(); // Podcast/Nachrichten/eigene Musik: Ansage nur bei neuer Übung, sonst Gong
       // Mit Podcast/Radio nur der Name der Übung (Erklärung steht hinter dem „i“), bei Lo-Fi die ganze Erklärung.
-      if (s.isStart && pod) say(s.ex.name + sideSpoken(s), true);
+      if (s.isStart && pod) { if (mood === "nichts") gong(); else say(s.ex.name + sideSpoken(s), true); }
       else if (s.isStart) say("Los geht's mit: " + s.ex.name + sideSpoken(s) + ".");
       else if (s.first && pod) {
         // Gong zum Pausenbeginn, danach (nach dem Ausklang) der Name der Übung
@@ -1616,16 +1617,19 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
 
   // Hinweis (Wellness): Mit Stummschalter auf „stumm“ sind Ansagen und Gong stumm (Safari kann das nicht umgehen).
   var hintEl = null;
-  function silentHint(go) {
+  function silentHint(go, own) {
     if (!hintEl) {
       hintEl = document.createElement("div"); hintEl.className = "sheet"; hintEl.hidden = true;
       hintEl.setAttribute("role", "dialog"); hintEl.setAttribute("aria-modal", "true");
       hintEl.innerHTML = '<div class="sheet-card"><h2 class="info-title">Kurz prüfen: Stummschalter</h2>' +
-        '<p class="info-setup">Damit du die Ansagen hörst, muss der Schalter an der linken Seite deines iPhones auf <b>laut</b> stehen (kein oranger Streifen). Bei „stumm“ bleiben Ansagen und Gong still.</p>' +
+        '<p class="info-setup" id="hintTxt">Damit du die Ansagen hörst, muss der Schalter an der linken Seite deines iPhones auf <b>laut</b> stehen (kein oranger Streifen). Bei „stumm“ bleiben Ansagen und Gong still.</p>' +
         '<button class="go primary" type="button" id="hintOk">OK, der Schalter steht auf laut</button>' +
         '<button class="ghost" type="button" id="hintNo">Abbrechen</button></div>';
       document.body.appendChild(hintEl);
     }
+    hintEl.querySelector("#hintTxt").innerHTML = own
+      ? "Damit du den Gong hörst, muss der Schalter an der linken Seite deines iPhones auf <b>laut</b> stehen (kein oranger Streifen). Bei „stumm“ bleibt der Gong still."
+      : "Damit du die Ansagen hörst, muss der Schalter an der linken Seite deines iPhones auf <b>laut</b> stehen (kein oranger Streifen). Bei „stumm“ bleiben Ansagen und Gong still.";
     hintEl.hidden = false;
     hintEl.querySelector("#hintOk").onclick = function () { hintEl.hidden = true; go(); };
     hintEl.querySelector("#hintNo").onclick = function () { hintEl.hidden = true; };
@@ -1633,7 +1637,7 @@ ol.list li span { color: var(--muted); font-size: 0.95rem; }
   document.querySelectorAll(".mood").forEach(function (b) {
     b.addEventListener("click", function () {
       var m = b.dataset.mood;
-      if (m === "wellness" || m === "nichts") silentHint(function () { start(shortRound, m); }); else start(shortRound, m);
+      if (m === "wellness" || m === "nichts") silentHint(function () { start(shortRound, m); }, m === "nichts"); else start(shortRound, m);
     });
   });
   // „i“-Fenster: Beschreibung und Skizze der aktuellen Übung (Timer und Ton laufen weiter)
