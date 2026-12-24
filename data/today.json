@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-23T12:35:49.670Z",
+  "updated": "2026-12-24T11:52:03.388Z",
   "channels": {
     "news": [
       {
-        "title": "Wie ein Priester im Westjordanland trotz Angriffen Weihnachten feiert",
+        "title": "Spezial: Wie wir auf das Jahr 2026 zurückblicken",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/57becf58-aac3-43eb-a1ae-ac7fa273f1ec/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=57becf58-aac3-43eb-a1ae-ac7fa273f1ec&feed=Xtqjn37O",
-        "duration": 762,
-        "published": "2026-12-23T04:55:00.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/10838b8b-9954-416a-90e9-5045539126b2/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=10838b8b-9954-416a-90e9-5045539126b2&feed=Xtqjn37O",
+        "duration": 4800,
+        "published": "2026-12-23T23:00:00.000Z"
       },
       {
         "title": "Milliardenstrafe gegen TikTok / Mehr Mieterschutz – was sich ändert / Kampf gegen Schrottimmobilien",
@@ -19,27 +19,27 @@
     ],
     "meditation": [
       {
-        "title": "Relaxation Visualization Meditation",
+        "title": "Mindfulness & Growth Mindset",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20310809-relaxation-visualization-meditation.mp3",
-        "duration": 623,
-        "published": "2026-12-23T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20315205-mindfulness-growth-mindset.mp3",
+        "duration": 589,
+        "published": "2026-12-24T10:00:00.000Z"
       }
     ],
     "welt": [
       {
-        "title": "Gute Stimmung - Kann ich andere anstecken?",
+        "title": "Hilfsbereitschaft - Wovon hängt es ab, ob wir anderen helfen?",
         "show": "Quarks Daily",
-        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/22/77b5ca27-5947-4af3-8c67-8dcad1088d91/77b5ca27-5947-4af3-8c67-8dcad1088d91_MP3-128.mp3",
-        "duration": 1562,
-        "published": "2026-12-22T14:00:36.000Z"
+        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/22/8ee69665-0bc2-4a65-a7c5-350edc91adb0/8ee69665-0bc2-4a65-a7c5-350edc91adb0_MP3-128.mp3",
+        "duration": 1040,
+        "published": "2026-12-23T14:00:33.000Z"
       },
       {
-        "title": "The Moth Holiday Special: Unexpected Gifts of December: The Moth Radio Hour",
+        "title": "Holiday Enthusiast: The Moth Podcast",
         "show": "The Moth",
-        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208727/8208727_2026-04-13-031127.192.mp3?rssID=6066",
-        "duration": 3037,
-        "published": "2026-12-22T08:25:00.000Z",
+        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208723/8208723_2026-04-13-030923.192.mp3?rssID=6066",
+        "duration": 945,
+        "published": "2026-12-18T08:25:00.000Z",
         "skipShort": true
       }
     ],
