@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T12:43:57.936Z",
+  "updated": "2026-12-25T11:44:18.705Z",
   "channels": {
     "news": [
       {
@@ -19,20 +19,20 @@
     ],
     "meditation": [
       {
-        "title": "Mindfulness & Growth Mindset",
+        "title": "Mindful Eating Meditation",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20315205-mindfulness-growth-mindset.mp3",
-        "duration": 589,
-        "published": "2026-12-24T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20319561-mindful-eating-meditation.mp3",
+        "duration": 434,
+        "published": "2026-12-25T10:00:00.000Z"
       }
     ],
     "welt": [
       {
-        "title": "Hilfsbereitschaft - Wovon hängt es ab, ob wir anderen helfen?",
+        "title": "Sehen wir uns im Januar?",
         "show": "Quarks Daily",
-        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/22/8ee69665-0bc2-4a65-a7c5-350edc91adb0/8ee69665-0bc2-4a65-a7c5-350edc91adb0_MP3-128.mp3",
-        "duration": 1040,
-        "published": "2026-12-23T14:00:33.000Z"
+        "audio": "https://wdrmedien-a.akamaihd.net/media/p/public/weltweit/2026/12/22/b164fd75-63ea-439b-844b-e1d0748d708b/b164fd75-63ea-439b-844b-e1d0748d708b_MP3-128.mp3",
+        "duration": 515,
+        "published": "2026-12-24T14:00:55.000Z"
       },
       {
         "title": "Holiday Enthusiast: The Moth Podcast",
