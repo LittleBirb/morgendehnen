@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T12:30:58.565Z",
+  "updated": "2026-12-26T11:13:32.137Z",
   "channels": {
     "news": [
       {
@@ -19,11 +19,11 @@
     ],
     "meditation": [
       {
-        "title": "Mindful Eating Meditation",
+        "title": "Relaxation Visualization Meditation",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20319561-mindful-eating-meditation.mp3",
-        "duration": 434,
-        "published": "2026-12-25T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20319556-relaxation-visualization-meditation.mp3",
+        "duration": 636,
+        "published": "2026-12-26T10:00:00.000Z"
       }
     ],
     "welt": [
@@ -35,11 +35,11 @@
         "published": "2026-12-24T14:00:55.000Z"
       },
       {
-        "title": "Holiday Enthusiast: The Moth Podcast",
+        "title": "To Help or Not to Help: The Moth Radio Hour",
         "show": "The Moth",
-        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208723/8208723_2026-04-13-030923.192.mp3?rssID=6066",
-        "duration": 945,
-        "published": "2026-12-18T08:25:00.000Z",
+        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208728/8208728_2026-04-13-031228.192.mp3?rssID=6066",
+        "duration": 2998,
+        "published": "2026-12-15T08:25:00.000Z",
         "skipShort": true
       }
     ],
