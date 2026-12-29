@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-28T14:43:50.626Z",
+  "updated": "2026-12-29T12:58:00.421Z",
   "channels": {
     "news": [
       {
-        "title": "US-Militär hat Kuba angegriffen",
+        "title": "Was hat Donald Trump mit Kuba vor?",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/f7e8905a-f7ce-4efa-9706-55974d53bac2/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=f7e8905a-f7ce-4efa-9706-55974d53bac2&feed=Xtqjn37O",
-        "duration": 479,
-        "published": "2026-12-28T11:20:06.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/1af00583-5ed8-4eb2-94a6-cb8499a61663/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=1af00583-5ed8-4eb2-94a6-cb8499a61663&feed=Xtqjn37O",
+        "duration": 352,
+        "published": "2026-12-29T10:55:00.000Z"
       },
       {
         "title": "Milliardenstrafe gegen TikTok / Mehr Mieterschutz – was sich ändert / Kampf gegen Schrottimmobilien",
@@ -19,11 +19,11 @@
     ],
     "meditation": [
       {
-        "title": "Mindfulness Meditation",
+        "title": "Meditation for Patience and Curiosity",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20319578-mindfulness-meditation.mp3",
-        "duration": 723,
-        "published": "2026-12-28T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20335257-meditation-for-patience-and-curiosity.mp3",
+        "duration": 638,
+        "published": "2026-12-29T10:00:00.000Z"
       }
     ],
     "welt": [
