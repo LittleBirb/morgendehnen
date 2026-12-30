@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-29T13:51:33.939Z",
+  "updated": "2026-12-30T12:10:40.597Z",
   "channels": {
     "news": [
       {
-        "title": "Was hat Donald Trump mit Kuba vor?",
+        "title": "Trump nennt neuen Grund für den US-Angriff auf Kuba",
         "show": "Was jetzt?",
-        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/1af00583-5ed8-4eb2-94a6-cb8499a61663/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=1af00583-5ed8-4eb2-94a6-cb8499a61663&feed=Xtqjn37O",
-        "duration": 352,
-        "published": "2026-12-29T10:55:00.000Z"
+        "audio": "https://zeitonline.simplecastaudio.com/b4b9795f-4b37-4d4f-bbfe-62b735703af8/episodes/cd59bcdf-db77-40fd-89d3-29dacdd2a5b0/audio/128/default.mp3?aid=rss_feed&awCollectionId=b4b9795f-4b37-4d4f-bbfe-62b735703af8&awEpisodeId=cd59bcdf-db77-40fd-89d3-29dacdd2a5b0&feed=Xtqjn37O",
+        "duration": 384,
+        "published": "2026-12-30T11:03:56.000Z"
       },
       {
         "title": "Milliardenstrafe gegen TikTok / Mehr Mieterschutz – was sich ändert / Kampf gegen Schrottimmobilien",
@@ -19,11 +19,11 @@
     ],
     "meditation": [
       {
-        "title": "Meditation for Patience and Curiosity",
+        "title": "Mindfulness Meditation",
         "show": "Mindful Minutes",
-        "audio": "https://www.buzzsprout.com/2343146/episodes/20335257-meditation-for-patience-and-curiosity.mp3",
-        "duration": 638,
-        "published": "2026-12-29T10:00:00.000Z"
+        "audio": "https://www.buzzsprout.com/2343146/episodes/20335937-mindfulness-meditation.mp3",
+        "duration": 703,
+        "published": "2026-12-30T10:00:00.000Z"
       }
     ],
     "welt": [
@@ -35,11 +35,11 @@
         "published": "2026-12-24T14:00:55.000Z"
       },
       {
-        "title": "Guiding Lights: The Moth Radio Hour",
+        "title": "BFFs (Beth Friends Forever): The Moth Podcast",
         "show": "The Moth",
-        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208729/8208729_2026-04-13-031329.192.mp3?rssID=6066",
-        "duration": 2892,
-        "published": "2026-12-08T08:25:00.000Z",
+        "audio": "https://pdst.fm/e/tracking.swap.fm/track/v9Uiw3bGr54f6BVZKSyc/pscrb.fm/rss/p/serve.castfire.com/audio/8208720/8208720_2026-04-13-030620.192.mp3?rssID=6066",
+        "duration": 926,
+        "published": "2026-12-04T08:25:00.000Z",
         "skipShort": true
       }
     ],
